@@ -1,13 +1,14 @@
 # AIBOX
 
-一个基于 Flutter 的三端内容聚合客户端，用来统一管理影视、小说和漫画来源，并在本地完成搜索、阅读、播放、下载、弹幕、规则编辑与插件扩展。配合公开的 [aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) AI Skill，还可以让 AI 按真实站点证据创建、修复和验收自己的内容源。
+一个基于 Flutter 的多平台内容聚合客户端，用来统一管理影视、小说和漫画来源，并在本地完成搜索、阅读、播放、音乐播放、下载、弹幕、规则编辑与插件扩展。配合公开的 [aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) AI Skill，还可以让 AI 按真实站点证据创建、修复和验收自己的内容源。
 
-AIBOX 运行在 Android、Windows 和 iOS 上。它不是一个固定内容站，也不会替用户提供某个特定站点的长期可用性；应用展示的内容、媒体地址和规则，取决于用户配置的来源、规则作者以及上游服务的状态。
+AIBOX 支持 Android、Windows、Linux 和 iOS。它不是一个固定内容站，也不会替用户提供某个特定站点的长期可用性；应用展示的内容、媒体地址和规则，取决于用户配置的来源、规则作者以及上游服务的状态。
 
 > 本仓库是 AIBOX 的公开发布仓库，只存放构建产物和发布说明，不包含主应用源码。源码、插件 SDK 和内置引擎的开发工作在私有仓库中进行。
 
 [![最新版本](https://img.shields.io/github/v/release/yunwuee/AIBOX-public?display_name=tag&sort=semver)](https://github.com/yunwuee/AIBOX-public/releases)
-[![支持平台](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20iOS-2f80ed)](https://github.com/yunwuee/AIBOX-public/releases)
+[![支持平台](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS-2f80ed)](https://github.com/yunwuee/AIBOX-public/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/yunwuee/AIBOX-public?style=flat&color=e3b341)](https://github.com/yunwuee/AIBOX-public/stargazers)
 
 ## 目录
 
@@ -26,6 +27,7 @@ AIBOX 运行在 Android、Windows 和 iOS 上。它不是一个固定内容站�
 - [快速上手](#快速上手)
 - [常见问题](#常见问题)
 - [使用边界与责任说明](#使用边界与责任说明)
+- [Star 历史](#star-历史)
 
 ## 下载与安装
 
@@ -36,7 +38,9 @@ AIBOX 运行在 Android、Windows 和 iOS 上。它不是一个固定内容站�
 | Android | `AIBOX-v<版本>-android-arm64-v8a.apk` | 绝大多数现代 64 位手机优先使用此包。 |
 | Android | `AIBOX-v<版本>-android-armeabi-v7a.apk` | 仅用于仍为 32 位 ARM ABI 的旧设备。 |
 | Android | `AIBOX-v<版本>-android-x86_64.apk` | 用于 Android 模拟器或 x86_64 设备，不适合普通 ARM 手机。 |
+| Android | `AIBOX-v<版本>-android-universal.apk` | 包含三种 ABI，适用于无法判断架构或需要通用包的情况。 |
 | Windows | `AIBOX-v<版本>-windows-setup.exe` | Windows 安装包，安装时可选择 AIBOX 数据位置。 |
+| Linux | `AIBOX-v<版本>-linux-x64.tar.gz` | Linux x64 压缩包，基线为 Ubuntu 24.04，需具备对应桌面系统库。 |
 | iOS | `AIBOX-v<版本>-ios-unsigned.ipa` | 未签名 IPA，需要用户自行签名或使用相应安装工具。 |
 
 ### Android
@@ -50,6 +54,10 @@ AIBOX 运行在 Android、Windows 和 iOS 上。它不是一个固定内容站�
 ### Windows
 
 运行安装包完成安装。首次启动时可以选择应用数据位置，之后可在设置中查看并迁移数据目录。数据目录与安装目录分离，适合把运行时、插件、下载和缓存放到空间更充足的磁盘。
+
+### Linux
+
+下载 Linux x64 压缩包并解压，运行其中的 `bundle/aibox`。当前构建基于 Ubuntu 24.04，依赖 GTK 3、ALSA、PulseAudio、libsecret 等桌面系统库，播放器要求 glibc 2.38 及相应的 C++ 运行库。
 
 ### iOS
 
@@ -448,3 +456,15 @@ AIBOX 是通用的本地聚合工具。应用本身不托管、上传或维护�
 本仓库只负责发布可安装构建产物。AIBOX 的版本更新、平台构建和下载文件以 [Releases](https://github.com/yunwuee/AIBOX-public/releases) 为准；开发者和规则作者应按对应版本的应用设置、插件契约和源引擎能力进行兼容性测试。
 
 欢迎通过 [Issues](https://github.com/yunwuee/AIBOX-public/issues) 反馈安装、播放、源管理、插件或平台兼容问题。提交日志时请先删除视频完整 URL、Cookie、Token、账号信息和私有源内容。
+
+## Star 历史
+
+感谢每一位关注和支持 AIBOX 的朋友。
+
+<a href="https://www.star-history.com/?repos=yunwuee%2FAIBOX-public&amp;type=date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date" />
+    <img alt="AIBOX GitHub Star 历史趋势图" src="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date" width="800" />
+  </picture>
+</a>
