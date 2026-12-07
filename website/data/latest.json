@@ -1,0 +1,332 @@
+{
+  "repo": "yunwuee/AIBOX-public",
+  "releaseTag": "v0.1.60",
+  "releaseName": "AIBOX v0.1.60",
+  "version": "0.1.60",
+  "publishedAt": "2026-12-05T17:43:18Z",
+  "releaseUrl": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.60",
+  "notes": [
+    "重新发布四端安装包：重新生成 Android、Windows、Linux 和 iOS 安装包，并校验运行时资源与版本信息，方便在安装包下载中断或需要重新安装时使用。",
+    "安卓手机：绝大多数机型选 android-arm64-v8a；老旧 32 位机型选 armeabi-v7a；模拟器 / x86 平板选 x86_64；无法判断架构或需要通用原始包时选 android-universal。",
+    "Windows：下载 windows-setup.exe，双击安装（会请求管理员权限）。",
+    "Linux：下载 linux-x64.tar.gz，解压后运行其中的 aibox。",
+    "iOS：ios-unsigned.ipa 未签名，需自行用签名工具处理后安装（由服务器构建，稍后自动上传）。"
+  ],
+  "installers": [
+    {
+      "file": "AIBOX-v0.1.60-android-arm64-v8a.apk",
+      "size": 138500715,
+      "sha256": "50162859bee586400bc528ef9d407eae623f2eb812b06adf393d9c9ed39841c8",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-android-arm64-v8a.apk",
+      "downloads": 137,
+      "id": "android-arm64",
+      "platform": "android",
+      "arch": "arm64-v8a",
+      "archShort": "ARM64",
+      "archBits": "64 位",
+      "recommended": true,
+      "title": "Android ARM64 安装包",
+      "summary": "绝大多数现代 64 位 Android 手机与平板首选，体积更轻。"
+    },
+    {
+      "file": "AIBOX-v0.1.60-android-universal.apk",
+      "size": 316990007,
+      "sha256": "c4ff239a20961a815a3cf61bd8efa79b5761c940bfda2221dc93e07eda019b9e",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-android-universal.apk",
+      "downloads": 9,
+      "id": "android-universal",
+      "platform": "android",
+      "arch": "universal",
+      "archShort": "通用全架构",
+      "archBits": "ARM64 + ARM32 + x86_64",
+      "recommended": false,
+      "title": "Android 通用安装包",
+      "summary": "包含全架构 ABI，体积较大；无法确定设备架构时选择。"
+    },
+    {
+      "file": "AIBOX-v0.1.60-android-armeabi-v7a.apk",
+      "size": 133492728,
+      "sha256": "7b515b551e10fa305389af809ec36d3061c15a3591d2fed9bec9d0ca025916db",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-android-armeabi-v7a.apk",
+      "downloads": 17,
+      "id": "android-armv7",
+      "platform": "android",
+      "arch": "armeabi-v7a",
+      "archShort": "ARM32",
+      "archBits": "32 位",
+      "recommended": false,
+      "title": "Android ARM32 安装包",
+      "summary": "仅适用于较早期的 32 位 ARMv7 架构安卓设备。"
+    },
+    {
+      "file": "AIBOX-v0.1.60-android-x86_64.apk",
+      "size": 142995140,
+      "sha256": "050c58a3a983d5e83b69817364ae444edf94b6cac182e08c503a156082a51dfe",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-android-x86_64.apk",
+      "downloads": 7,
+      "id": "android-x86_64",
+      "platform": "android",
+      "arch": "x86_64",
+      "archShort": "x86_64",
+      "archBits": "桌面模拟",
+      "recommended": false,
+      "title": "Android x86_64 安装包",
+      "summary": "适用于电脑端安卓模拟器或 x86 架构安卓平板。"
+    },
+    {
+      "file": "AIBOX-v0.1.60-windows-setup.exe",
+      "size": 73362219,
+      "sha256": "d4e6a28cea48e6dc9b63a320e85e26f26f78e0653a79cde85be3b2b902e50b37",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-windows-setup.exe",
+      "downloads": 52,
+      "id": "windows-setup",
+      "platform": "windows",
+      "arch": "x64",
+      "archShort": "x64 安装程序",
+      "archBits": "Windows 10 / 11",
+      "recommended": true,
+      "title": "Windows 安装程序",
+      "summary": "标准 Inno Setup 安装向导，支持自选并随时迁移应用数据目录。"
+    },
+    {
+      "file": "AIBOX-v0.1.60-linux-x64.tar.gz",
+      "size": 123866189,
+      "sha256": "4083809412ca0599474aa379614ce91bc3f874ff134e6e9573a3fc5799806fb2",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-linux-x64.tar.gz",
+      "downloads": 6,
+      "id": "linux-x64",
+      "platform": "linux",
+      "arch": "x64",
+      "archShort": "x64 压缩包",
+      "archBits": "Ubuntu 24.04 基线",
+      "recommended": true,
+      "title": "Linux x64 绿色包",
+      "summary": "解压后运行 bundle/aibox，适配 GTK 3 与 glibc 2.38+ 桌面环境。"
+    },
+    {
+      "file": "AIBOX-v0.1.60-ios-unsigned.ipa",
+      "size": 108786972,
+      "sha256": "3d09315a1ef3fd62cb92f4deb6ef5ec01fcc1a30df7c620ea2bac2c96a0fce7e",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/AIBOX-v0.1.60-ios-unsigned.ipa",
+      "downloads": 17,
+      "id": "ios-unsigned",
+      "platform": "ios",
+      "arch": "arm64",
+      "archShort": "未签名 IPA",
+      "archBits": "iOS / iPadOS",
+      "recommended": true,
+      "title": "iOS 未签名安装包",
+      "summary": "需配合个人开发者证书或常用侧载工具完成签名后安装。"
+    }
+  ],
+  "runtimes": [
+    {
+      "file": "aibox-runtime-linux-x64.zip",
+      "size": 22028763,
+      "sha256": "7bbb7aaa9ae8f5fece21e5ccd193eccbcf63bc01548a4397812a7382c1f90428",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/aibox-runtime-linux-x64.zip",
+      "id": "runtime-linux",
+      "platform": "linux",
+      "title": "Linux x64 外置引擎运行时"
+    },
+    {
+      "file": "aibox-runtime-ios-universal.zip",
+      "size": 22100662,
+      "sha256": "7ee12cbebec28d60e50a83c10a015d98358ff4e8ed6e3feb4b4070fdf4accce2",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/aibox-runtime-ios-universal.zip",
+      "id": "runtime-ios",
+      "platform": "ios",
+      "title": "iOS 外置引擎运行时"
+    },
+    {
+      "file": "aibox-runtime-windows-x64.zip",
+      "size": 57080778,
+      "sha256": "0a50b22721059d9e51dba054a330de0d74657f0a2c150ed64362002baa1375fc",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/aibox-runtime-windows-x64.zip",
+      "id": "runtime-windows",
+      "platform": "windows",
+      "title": "Windows x64 外置引擎运行时"
+    },
+    {
+      "file": "aibox-runtime-android-universal.zip",
+      "size": 22100665,
+      "sha256": "18a440b5b5cffb77f2f9f06b4d1d946c8df39a49ee06c361e3172e15ce2c6971",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/aibox-runtime-android-universal.zip",
+      "id": "runtime-android",
+      "platform": "android",
+      "title": "Android 外置引擎运行时"
+    },
+    {
+      "file": "engine-runtime-manifest.json",
+      "size": 9517,
+      "sha256": "d1744fcc239ded891d00b7f66ca96b9c069aeff9351687421d425ac79d27932d",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/download/v0.1.60/engine-runtime-manifest.json",
+      "id": "runtime-manifest",
+      "platform": "all",
+      "title": "运行时资源清单 JSON"
+    }
+  ],
+  "pythonPlugin": {
+    "tag": "python-plugin-v1.0.0",
+    "version": "1.0.0",
+    "name": "Python 插件 1.0.0",
+    "publishedAt": "2026-12-05T05:33:38Z",
+    "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/python-plugin-v1.0.0",
+    "packages": [
+      {
+        "file": "aibox-python-android-armeabi-v7a.zip",
+        "size": 10383518,
+        "sha256": "cbdd8d9d1271da1a0adf6d89bcb297db89549287dca8e171dcb7aa42f95b2ebf",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-android-armeabi-v7a.zip"
+      },
+      {
+        "file": "aibox-python-windows-x64.zip",
+        "size": 15013823,
+        "sha256": "e3edf34aa50dad030f5243a4c2b8821841170b8a5ac54f9dc150ec8b7f2538c8",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-windows-x64.zip"
+      },
+      {
+        "file": "aibox-python-linux-x64.zip",
+        "size": 36159334,
+        "sha256": "52ac684decf4b501a6aeee3af07e55e43db40d0221fa562cc4fc19a21f998125",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-linux-x64.zip"
+      },
+      {
+        "file": "aibox-python-android-x86_64.zip",
+        "size": 11181494,
+        "sha256": "c35f1f663b4c652dc176efa096e3b6bcb4a71ffbaf95201e690b5fe7876b384e",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-android-x86_64.zip"
+      },
+      {
+        "file": "aibox-python-android-arm64-v8a.zip",
+        "size": 10982042,
+        "sha256": "a58138201be2a78bbef501c6db1e8033ed555d394bd14d848819e28836a7b7eb",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-android-arm64-v8a.zip"
+      },
+      {
+        "file": "aibox-python-linux-arm64.zip",
+        "size": 36202576,
+        "sha256": "7ca83d4cb890c24a7e1ec932eee7d149cd66c3cc75bfe7c9076652416f886fb1",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-linux-arm64.zip"
+      },
+      {
+        "file": "aibox-python-ios-universal.zip",
+        "size": 2646044,
+        "sha256": "2d6080de8e0e7adf47912e2083c957bcaec9cd6fb7085bc1ed94a88a02a90ee8",
+        "url": "https://github.com/yunwuee/AIBOX-public/releases/download/python-plugin-v1.0.0/aibox-python-ios-universal.zip"
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "tag": "v0.1.60",
+      "name": "AIBOX v0.1.60",
+      "publishedAt": "2026-12-05T17:43:18Z",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.60",
+      "highlights": [
+        "重新发布四端安装包：重新生成 Android、Windows、Linux 和 iOS 安装包，并校验运行时资源与版本信息，方便在安装包下载中断或需要重新安装时使用。",
+        "安卓手机：绝大多数机型选 android-arm64-v8a；老旧 32 位机型选 armeabi-v7a；模拟器 / x86 平板选 x86_64；无法判断架构或需要通用原始包时选 android-universal。",
+        "Windows：下载 windows-setup.exe，双击安装（会请求管理员权限）。",
+        "Linux：下载 linux-x64.tar.gz，解压后运行其中的 aibox。",
+        "iOS：ios-unsigned.ipa 未签名，需自行用签名工具处理后安装（由服务器构建，稍后自动上传）。"
+      ]
+    },
+    {
+      "tag": "v0.1.59",
+      "name": "AIBOX v0.1.59",
+      "publishedAt": "2026-12-05T12:17:10Z",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.59",
+      "highlights": [
+        "恢复子分类筛选提示：在影视、小说和漫画里，筛选面板滚出屏幕后会自动显示当前分类和已选条件，点按即可回到筛选区。部分筛选项没有可选值时，其他选项也能正常使用。",
+        "搜索栏更简洁：影视、小说和漫画搜索页右上角的“更多”可指定搜索源和切换结果布局，输入后按键盘搜索键即可搜索。提示字与关键词使用相同的正文字号，输入和清空时保持居中，左右分栏下也能完整显示。",
+        "点播加载提示：详情页显示选集加载状态，点播时可看到网页嗅探、BT 种子解析等当前动作。部分磁力资源可更快进入播放器。",
+        "清空搜索历史前确认：在影视、小说或漫画搜索页点“清空历史”时，会先提示确认。点“确认清空”只删除当前类型的搜索记录。",
+        "优化磁力起播与切集等待：磁力播放更早显示首段缓冲进度，准备好后即可起播。切集和重试会显示当前动作，网页嗅探失败时可更快重试或换线。",
+        "最近足迹跟随历史记录的隐藏设置：锁定来源或分组后，相关作品和章节不会出现在工具箱的最近足迹中；解锁后可按原有顺序显示。",
+        "修复跳过片头并支持自定义时间：开启后，从头播放、续播和换集都会按设置跳过片头。播放设置里的“自定义”可用当前位置标记片头结束或片尾开始，重复或重叠的时长无法保存。",
+        "点集直接进入播放器：网页嗅探和磁力加载进度直接显示在播放画面内。磁力播放按“准备播放 → 获取种子 → 缓冲首段 → 打开视频”四步显示进度，已完成的步骤会打勾，并实时显示首段缓冲量、节点数和下载速度。等待时也能返回或切集。",
+        "磁力播放显示原始链接：磁力播放时，“更多”里的“播放链接”改为显示磁力原链接、种子短编号和当前播放的文件名，“复制磁力链接”可直接复制原链接分享或下载。",
+        "磁力多文件可选择播放或下载：磁力只有一个视频时直接播放；种子里有多个视频时会先列出文件，按集数排序并显示大小、目录及推荐和上次播放标记。选中后播放或下载对应文件，下载时只下载选中的文件。播放中可在“更多”里换文件，关闭列表后可重新选择。",
+        "音乐播放器识别 FLAC 歌曲信息：本地音乐和网盘音频可显示文件中的歌名、歌手、专辑、歌词及封面；桌面本地文件和网盘目录还支持同名歌词与专辑图片。播放器默认使用应用主题，有可用封面时可自动跟随封面配色。",
+        "修复播放时的百分比换行：调节亮度或音量时，100% 会完整显示在同一行；放大系统字号后也不会把百分号挤到下一行。"
+      ]
+    },
+    {
+      "tag": "v0.1.57",
+      "name": "AIBOX v0.1.57",
+      "publishedAt": "2026-11-21T13:17:01Z",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.57",
+      "highlights": [
+        "播放设置重新设计：顶部加入播放页实时预览，倍速、播放行为、快搜方式改成更直观的选择卡片；选集背景、解码与渲染、插播过滤移到单独页面，主页只保留常用项。",
+        "弹幕样式可自定义字体与配色：新增弹幕样式页，可选界面字体、在线字体或导入的 TTF / OTF 字体，支持字重、描边或柔和阴影；配色支持原色、随机色池和渐变色池，并带实时弹幕预览。",
+        "弹幕显示改进：深色弹幕会自动换成白色描边更易看清；新增防挡字幕开关。",
+        "漫画与下载设置重新设计：漫画页加入阅读器预览，阅读模式和状态栏样式改为示意卡片；下载页新增省电 / 均衡 / 极速预设和下载概览，BT 连接与做种设置移到单独页面。",
+        "主题与字体：支持自定义主题色、跟随壁纸取色、纯黑深色模式和导入界面字体，新增最近使用的壁纸与外观备份恢复。",
+        "来源订阅更新：按版本展示更新、新增与已移除的内容，可勾选需要更新的项目，并保留已有分类、分组和显示名称。",
+        "插件界面体验：扩展选集、分类切换和搜索状态展示，完善缓存、交互提示与域名授权，让插件页面加载和操作更连贯。",
+        "浏览进度恢复：返回影视首页或分类页时保留浏览位置与筛选状态，改善继续浏览体验。",
+        "安卓手机：绝大多数机型选 android-arm64-v8a；老旧 32 位机型选 armeabi-v7a；模拟器 / x86 平板选 x86_64；无法判断架构或需要通用原始包时选 android-universal。",
+        "电脑：下载 windows-setup.exe，双击安装（会请求管理员权限）。",
+        "iOS：ios-unsigned.ipa 未签名，需自行用签名工具处理后安装（由服务器构建，稍后自动上传）。"
+      ]
+    },
+    {
+      "tag": "v0.1.56",
+      "name": "AIBOX v0.1.56",
+      "publishedAt": "2026-11-19T14:01:08Z",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.56",
+      "highlights": [
+        "小说来源选择：修复来源较多时弹窗无法滚动的问题，可以查看并选择完整的来源列表。",
+        "全新首次引导：重新设计开屏引导，手机、平板和电脑各有合适的排版；电脑端左侧显示步骤，可随时点回前面的步骤修改。",
+        "选择使用方式：首次打开可选择「普通用户」或「开发者」，界面会按你的用法安排主次，之后可在「设置 → 使用方式」里切换。",
+        "安装更清楚：首次安装时显示获取版本、下载、校验、安装四个阶段和实时进度；失败时用看得懂的话说明原因和解决办法，可一键重试、换线路或导入本地安装包，也能展开并复制详细报错。",
+        "工具箱改版：新增使用概览，展示近期使用时长、内容占比、连续使用天数和最近足迹，并按所选使用方式调整入口布局。",
+        "使用时长统计：新增本机使用时长统计，数据只保存在本机，不会上传。",
+        "云分享码提示更聪明：自己导出并复制的分享码、已经成功导入过的分享码，不会再弹出“发现云分享码”的导入提示，重启应用后依然有效。",
+        "横屏选择弹幕：全屏横屏看视频时，“选择弹幕”改为和弹幕设置一样从右侧滑出的面板，不再遮住整个画面。",
+        "播放菜单：修复播放页“更多”菜单在选项较多或屏幕较矮时底部显示异常的问题，现在可以上下滑动查看全部选项。",
+        "弹幕自动换源：自动匹配到的弹幕来源取不到弹幕或返回空弹幕时，会自动换其他已启用的来源再试，不再直接报错。",
+        "切集沿用弹幕选择：手动选过弹幕后，切到其他集会沿用之前选的那部番和来源自动匹配对应集数，不用每集重新选。",
+        "横屏选择弹幕更紧凑：横屏面板里的搜索栏改为单行，字号和间距缩小，与其他侧边面板风格一致。"
+      ]
+    },
+    {
+      "tag": "v0.1.55",
+      "name": "AIBOX v0.1.55",
+      "publishedAt": "2026-11-18T08:08:25Z",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.55",
+      "highlights": [
+        "后台运行稳定性：应用从后台回到前台或后台服务出现异常后，会自动恢复当前页面和浏览状态。",
+        "文件打开方式支持：在 Android 文件管理器中选择 EPUB、音视频、文本、漫画等文件时，可以选择使用 AIBOX 打开，自动导入到本地仓库并跳转阅读/播放页面；重复打开同一文件会复用已有记录和阅读进度。",
+        "仓库收藏分组：收藏页新增分组管理功能，支持创建、重命名、删除分组；收藏作品时可选择分入指定分组；仓库页顶部新增分组筛选栏，可按分组快速过滤收藏内容。",
+        "小说与 EPUB 阅读体验升级：优化仿真翻页立体卷曲阴影与纸背质感并适配深色及护眼背景；支持导入本地自定义正文字体并在文本与原书排版中同步生效；修复 EPUB 书内目录与目录面板在深色及有色背景下的文字与底色自适应问题；优化阅读器“目录”“更多”“界面”三大弹窗，减少滑块调参和面板拖拽卡顿，并精简右上角重复的字体设置入口。",
+        "漫画翻译体验：优化漫画阅读器内翻译弹窗、翻译工具箱、作品术语设置、离线语言包、译文校对与导出面板的层级和双栏/单栏自适应布局。",
+        "本地仓库筛选：切换到本地仓库时默认显示全部文件，只有多种文件类型时才显示分类栏。",
+        "安卓手机：绝大多数机型选 android-arm64-v8a；老旧 32 位机型选 armeabi-v7a；模拟器 / x86 平板选 x86_64；无法判断架构或需要通用原始包时选 android-universal。",
+        "电脑：下载 windows-setup.exe，双击安装（会请求管理员权限）。",
+        "iOS：ios-unsigned.ipa 未签名，需自行用签名工具处理后安装。"
+      ]
+    },
+    {
+      "tag": "v0.1.54",
+      "name": "AIBOX v0.1.54",
+      "publishedAt": "2026-11-16T13:33:47Z",
+      "url": "https://github.com/yunwuee/AIBOX-public/releases/tag/v0.1.54",
+      "highlights": [
+        "云端自动备份：修复已开启定时备份后，应用启动或恢复到前台未执行备份的问题，并防止重复触发。",
+        "EPUB 图文阅读：本地 EPUB 支持内嵌插图和图注，按书中顺序混排，可点击查看大图；优化缺图提示与阅读退出后的临时文件清理。",
+        "本地书籍信息：EPUB 自动识别书名、作者、简介与封面，仓库支持封面展示和书籍信息查看；阅读设置可选择书内可用字体，并记住本书的字体选择。",
+        "本地阅读操作：小说更多菜单新增明确的字体设置入口，EPUB 显示书籍字体可用状态；本地导入的小说和视频隐藏下载、缓存操作。",
+        "小说排版设置：手机和电脑统一字体与排版入口，集中调整字号、行距、段距、字距、页边距、缩进、对齐和阅读方式，提供即时预览与恢复默认。",
+        "EPUB 原书排版：保留书内样式、彩色标题、竖排组合、字体和插图位置，支持原书与文本排版切换；修复书籍字体选择与继续阅读封面显示。",
+        "小说翻页：修复切换阅读方式后无法翻页的问题，EPUB 支持连续滚动、点击与滑动翻页、跨章节衔接，并在切换模式和调整排版后保留阅读位置。",
+        "EPUB 目录与阅读设置：使用书籍正式目录与层级，支持精确跳转、当前位置和阅读位置提示；原书模式支持缩进、加粗、对齐及翻页动画，并改善旧系统的加载兼容性。",
+        "EPUB 阅读交互：原书模式统一使用原生阅读控制栏和底部状态栏，修复翻页后点击中间无法开关工具栏的问题；插图可点击进入大图预览，支持缩放、保存和分享。",
+        "漫画翻译：修复删除气泡后当前页无法再次翻译的问题，完善空结果缓存恢复，支持重新检测气泡并点选翻译。",
+        "安卓手机：绝大多数机型选 android-arm64-v8a；老旧 32 位机型选 armeabi-v7a；模拟器 / x86 平板选 x86_64；无法判断架构或需要通用原始包时选 android-universal。",
+        "电脑：下载 windows-setup.exe，双击安装（会请求管理员权限）。"
+      ]
+    }
+  ],
+  "checksums": "./data/SHA256SUMS"
+}

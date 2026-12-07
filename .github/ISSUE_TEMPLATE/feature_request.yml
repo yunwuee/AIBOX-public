@@ -1,0 +1,34 @@
+name: 功能建议 (Feature Request)
+description: 提出客户端体验改进、播放器、阅读器或插件接口能力建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属模块
+      options:
+        - 影视追番与播放器
+        - 小说阅读器
+        - 漫画阅读器
+        - 黑胶音乐播放器
+        - 首页 DIY 与主题系统
+        - 源管理 / 工具箱 IDE
+        - native-js 插件能力
+        - 官网 / 安装体验
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点
+      description: 描述你在什么使用场景下遇到了什么不便
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的解决方案
+      description: 描述你希望增加或改进的功能形态
+    validations:
+      required: true

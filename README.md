@@ -1,453 +1,106 @@
+<div align="center">
+
+<a href="https://yunwuee.github.io/AIBOX-public/">
+  <img src="assets/banner.png" alt="AIBOX · 四端本地内容聚合客户端" width="100%" />
+</a>
+
 # AIBOX
+
+**把影视追番、小说阅读、漫画连载与黑胶音乐装进同一个盒子，手机电脑都能用。**
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
-[![最新版本](https://img.shields.io/github/v/release/yunwuee/AIBOX-public?display_name=tag&sort=semver)](https://github.com/yunwuee/AIBOX-public/releases)
-[![支持平台](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS-2f80ed)](https://github.com/yunwuee/AIBOX-public/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/yunwuee/AIBOX-public?style=flat&color=e3b341)](https://github.com/yunwuee/AIBOX-public/stargazers)
+[![官方网站](https://img.shields.io/badge/Website-AIBOX_%E5%AE%98%E7%BD%91-4a5d7a?style=flat)](https://yunwuee.github.io/AIBOX-public/)
+[![最新版本](https://img.shields.io/endpoint?url=https://yunwuee.github.io/AIBOX-public/data/badge.json)](https://github.com/yunwuee/AIBOX-public/releases/latest)
+[![支持平台](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS-2f80ed?style=flat)](https://yunwuee.github.io/AIBOX-public/#downloads)
+[![GitHub Stars](https://img.shields.io/github/stars/yunwuee/AIBOX-public?style=flat&color=c9a86a)](https://github.com/yunwuee/AIBOX-public/stargazers)
 
-**把影视、小说、漫画和音乐装进同一个 App，手机电脑都能用。**
+**[访问官方网站（选系统直达下载 / SHA-256 校验 / 界面预览）->](https://yunwuee.github.io/AIBOX-public/)**
 
-AIBOX 是一款基于 Flutter 开发的本地内容聚合工具。导入你自己常用的内容源，便能在同一个应用中追剧、阅读小说与漫画、听音乐和下载离线内容。支持 Android、Windows、Linux 和 iOS，适合在手机与电脑上使用。
+<sup>站点提供 6 套独立交互主题：[石墨工作室](https://yunwuee.github.io/AIBOX-public/?theme=studio) · [全息雷达](https://yunwuee.github.io/AIBOX-public/?theme=holo) · [流体星云](https://yunwuee.github.io/AIBOX-public/?theme=nebula) · [量子粒子](https://yunwuee.github.io/AIBOX-public/?theme=quantum) · [交互终端](https://yunwuee.github.io/AIBOX-public/?theme=terminal) · [胶片影院](https://yunwuee.github.io/AIBOX-public/?theme=cinema)</sup>
 
-- **一站式看片与阅读**：统一管理影视、小说、漫画来源，内置播放器、阅读器、弹幕、字幕、离线下载和网页视频嗅探。
-- **AI 帮你写源、修源**：配合公开的 [aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) AI Skill，把目标网站交给 AI，就能根据真实网页数据自动写规则、修失效源并跑完测试，大幅降低维护门槛。
-- **支持自由扩展**：内置规则编辑和调试工具，还可以通过插件扩展新功能和工具箱页面。
-- **跨平台支持**：提供 **Android、Windows、Linux 和 iOS** 版本，数据保存在本地，支持 WebDAV 备份。
+</div>
 
 > **使用前须知**
-> - **本工具不提供内容**：AIBOX 不是资源站，也不托管任何影视、小说或漫画。应用里能搜到什么、能不能稳定播放，完全取决于你配置的来源以及原网站的状态。
-> - **本仓库仅用于发布**：这里只存放各平台的安装包和更新说明，不包含主应用源码（源码、插件 SDK 和内置引擎在私有仓库中开发）。
+> - **本工具不提供内容**：AIBOX 是本地内容聚合与调试客户端，不提供任何预置片源或书源，也不托管任何第三方影视、小说、漫画或音乐内容。
+> - **本仓库用于公开发行**：本仓库存放正式构建安装包、文档与官方网站；主程序源码、插件 SDK 与内置引擎在私有仓库开发。
 
 ---
 
-## 目录
+## 为什么选择 AIBOX
 
-- [下载与安装](#下载与安装)
-- [AIBOX 能做什么](#aibox-能做什么)
-- [影视、小说与漫画](#影视小说与漫画)
-- [用 AI 写源：影视、小说与漫画一网打尽](#用-ai-写源影视小说与漫画一网打尽)
-- [播放器](#播放器)
-- [弹幕系统](#弹幕系统)
-- [字幕与本地 OCR](#字幕与本地-ocr)
-- [内置浏览器与视频嗅探](#内置浏览器与视频嗅探)
-- [下载与离线内容](#下载与离线内容)
-- [drpy 源管理](#drpy-源管理)
-- [插件系统](#插件系统)
-- [数据、缓存与备份](#数据缓存与备份)
-- [快速上手](#快速上手)
-- [常见问题](#常见问题)
-- [使用边界与责任说明](#使用边界与责任说明)
-- [发布说明](#发布说明)
-- [Star 历史](#star-历史)
+- **四合一娱乐体验**：统一管理 **影视追番**、**小说阅读**、**漫画连载** 与 **黑胶音乐**；支持番剧周表、封面动态取色、5 款音乐唱片皮肤及「首页 DIY 主题库」。
+- **AI 帮你写源与修源**：搭配公开的 [aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) AI Skill，根据真实网页与接口响应自动生成、修复单文件规则，并跑通 **L1 / L2 / L3** 三级验收。
+- **内置调试工作台与原生插件**：内置源码高亮 IDE、CSS/XPath 选择器测试、WebView 视频嗅探与工具箱；支持 `native-js` 声明式插件及按需 Python 扩展。
+- **跨端本地数据与备份**：覆盖 **Android、Windows、Linux、iOS** 四端，书架、历史与下载受独立保护，支持通过 **WebDAV** 云端备份。
 
 ---
 
 ## 下载与安装
 
-所有正式安装包都在 [Releases](https://github.com/yunwuee/AIBOX-public/releases) 页面发布，请前往 [最新版下载页](https://github.com/yunwuee/AIBOX-public/releases/latest) 获取。每个版本的更新内容、构建时间和文件校验信息均以对应 Release 页面为准。
+推荐直接前往 **[AIBOX 官方网站下载页](https://yunwuee.github.io/AIBOX-public/#downloads)**，按操作系统一键匹配正确安装包并复制 SHA-256 校验值；也可以前往 [GitHub Releases](https://github.com/yunwuee/AIBOX-public/releases/latest) 展开全部发布资产获取。
 
-| 平台 | 发布文件 | 怎么选？ |
+| 平台 | 推荐安装包文件名 | 适用说明 |
 | :--- | :--- | :--- |
-| **Android** | `AIBOX-v<版本>-android-arm64-v8a.apk` | **首选！** 绝大多数现代 64 位手机直接下这个。 |
-| **Android** | `AIBOX-v<版本>-android-armeabi-v7a.apk` | 仅适用于很老的 32 位安卓手机。 |
-| **Android** | `AIBOX-v<版本>-android-x86_64.apk` | 仅用于电脑上的安卓模拟器或 x86 设备，普通手机别下。 |
-| **Android** | `AIBOX-v<版本>-android-universal.apk` | ARM64、ARMv7、x86_64 通用包（体积较大），实在分不清手机架构就选它。 |
-| **Windows** | `AIBOX-v<版本>-windows-setup.exe` | 标准安装程序，安装时可自定义数据存放位置。 |
-| **Linux** | `AIBOX-v<版本>-linux-x64.tar.gz` | Linux x64 压缩包，基于 Ubuntu 24.04 构建。 |
-| **iOS** | `AIBOX-v<版本>-ios-unsigned.ipa` | 未签名安装包，需要用户自行签名或侧载安装。 |
+| **Android** | `AIBOX-v<版本>-android-arm64-v8a.apk` | **首选！** 绝大多数现代 64 位安卓手机与平板。 |
+| **Android** | `AIBOX-v<版本>-android-universal.apk` | 包含 ARM64 / ARMv7 / x86_64 全架构（体积较大，不确定架构时选）。 |
+| **Android** | `AIBOX-v<版本>-android-armeabi-v7a.apk` / `x86_64.apk` | 分别对应老旧 32 位安卓设备 / 电脑安卓模拟器。 |
+| **Windows** | `AIBOX-v<版本>-windows-setup.exe` | 标准安装向导，软件本体与数据目录分离，支持一键迁移至其他磁盘。 |
+| **Linux** | `AIBOX-v<版本>-linux-x64.tar.gz` | 基于 Ubuntu 24.04 构建，解压后运行 `bundle/aibox`（需 GTK 3 与 glibc 2.38+）。 |
+| **iOS** | `AIBOX-v<版本>-ios-unsigned.ipa` | 未签名 IPA 安装包，需使用个人证书或常用侧载工具自行签名安装。 |
 
-### 各平台安装说明
-
-- **Android**：下载对应架构的 APK 直接安装（如系统拦截，请允许文件管理器“安装未知应用”）。装好后建议先去“设置”里确认数据目录和下载位置。*小提示：普通手机别看到文件名长就选 `x86_64`，优先选 `arm64-v8a`。*
-- **Windows**：双击安装包完成安装。首次启动时可以自选应用数据目录，以后也能在设置里一键迁移。**软件本体和数据目录是分开的**，方便你把插件、下载内容和缓存放到空间更大的硬盘里。
-- **Linux**：解压压缩包后运行里面的 `bundle/aibox`。当前版本基于 Ubuntu 24.04 构建，需要系统具备 GTK 3、ALSA、PulseAudio、libsecret 等常见桌面库，播放器依赖 `glibc 2.38` 及对应的 C++ 运行库。
-- **iOS**：公开提供的是未签名 IPA，无法直接从 App Store 安装。你需要提前准备好自己的签名证书、描述文件或常用侧载工具，相关 Apple 账户与签名流程需自行处理。
+> **提示**：GitHub Release 默认折叠前 10 个以上文件（含外置运行时压缩包），若在 Releases 页面未直接看到 `windows-setup.exe`，请点击底部的 **Show all assets**，或直接使用 **[官网下载台](https://yunwuee.github.io/AIBOX-public/#downloads)**。
 
 ---
 
-## AIBOX 能做什么
+## 核心能力与深入文档
 
-| 模块 | 核心功能 |
+为了保持首页清爽易读，详细的进阶教程、契约说明与常见问题已拆分到 [`docs/`](docs) 目录：
+
+| 专题方向 | 核心内容摘要 | 详细指南 |
+| :--- | :--- | :--- |
+| **AI 写源与规则开发** | `aibox-drpy-source` Skill 安装、工作流、L1/L2/L3 三级验收标准与规则排错 | [阅读 AI 写源指南](docs/ai-source.md) |
+| **播放器、弹幕与 OCR** | `media_kit` 硬解回退策略、多源并发弹幕、双语字幕与本地画面 OCR、网页嗅探、离线下载 | [阅读播放与弹幕指南](docs/player-and-danmaku.md) |
+| **插件系统与 Python 扩展** | `native-js` 声明式插件契约（Manifest v2 / Contract v5）、域名白名单安全隔离与按需 Python 运行时 | [阅读插件开发指南](docs/plugins.md) |
+| **常见问题与数据管理** | 搜索无结果排查、有声无画解决、缓存与下载防误删保护、WebDAV 云端同步 | [阅读 FAQ 手册](docs/faq.md) |
+
+---
+
+## 公开生态仓库
+
+| 仓库 | 定位 |
 | :--- | :--- |
-| **影视** | 多源首页推荐、分类筛选、全源搜索、详情页、多线路切换、选集播放、历史记录与收藏。 |
-| **小说** | 书源管理、搜索、目录解析、阅读器与进度记忆、书架管理、章节离线下载。 |
-| **漫画** | 漫画源管理、搜索、目录、漫画阅读器、进度记忆、图集批量下载。 |
-| **AI 写源** | 配合公开 Skill，让 AI 根据真实网页或接口自动生成、修复并测试影视/小说/漫画/BT 源。 |
-| **播放器** | 支持 HLS/m3u8、MP4、带请求头视频及本地文件；支持倍速、全屏、画中画、字幕、弹幕和硬解自动回退。 |
-| **规则管理** | 规则导入、分组、启停、排序、源码编辑、调试预览、分享以及在线写源。 |
-| **内置浏览器** | 直接访问目标网页、自动嗅探页面里的视频链接，一键调用播放器播放或直接下载。 |
-| **下载中心** | 支持普通 HTTP、Range 分段、HLS 分片、断点续传、多任务并发、小说/漫画批量下载及 BT 入口。 |
-| **插件系统** | 支持 `native-js` 插件、自定义页面、工具箱入口、独立存储以及受权限保护的扩展能力。 |
-| **数据管理** | 统一管理书架、收藏、历史、下载、源和插件配置，支持精准清缓存与 WebDAV 云端备份。 |
+| [yunwuee/aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) | AI 写源 Skill，自动抓取证据并完成 L1/L2/L3 验收生成单文件源规则 |
+| [yunwuee/AIBOX-python-runtime](https://github.com/yunwuee/AIBOX-python-runtime) | 按需下载的 Python 源运行时插件（独立源码与四端自动构建） |
+| [yunwuee/AIBOX-danmaku-runtime](https://github.com/yunwuee/AIBOX-danmaku-runtime) | 内置 Node 使用的可审计弹幕运行时适配模块 |
+| [yunwuee/aibox-rules](https://github.com/yunwuee/aibox-rules) | 在线源订阅结构与配置模板仓库 |
 
 ---
 
-## 影视、小说与漫画
+<details>
+<summary><strong>高频问题速查（点击展开）</strong></summary>
 
-AIBOX 把影视、小说、漫画拆成了三个独立模块，互不干扰，各自管理自己的来源、分组和排序：
+1. **为什么什么都搜不到？** 请先在源管理器确认该源已启用，并用「测试搜索」检查接口。搜索失败多为原网站改版、网络波动或限流导致，停用失效源即可不影响其他源并发搜索。
+2. **点“清理缓存”会把下载好的视频、小说或书架清空吗？** 不会。已下载内容、书架、收藏与播放记录均受保护，常规清理仅移除临时缓冲与图片缓存。
+3. **提交 Bug 需要注意什么？** 欢迎前往 [Issues](https://github.com/yunwuee/AIBOX-public/issues) 提交反馈。公开粘贴日志或截图前，**请务必删除 Cookie、Token、账号密码与私有接口地址**。
 
-- **影视**：推荐、分类、切源、搜索、详情、选集、切线路和播放。
-- **小说**：切书源、搜索、详情、目录、阅读器、书架和章节下载。
-- **漫画**：切漫画源、分类、详情、目录、漫画阅读器和图集下载。
-- **仓库**：汇总你的收藏、观看/阅读历史、继续上次进度以及所有已下载的离线内容。
-
-所有来源都可以随时启用、停用、分组或排序。如果某个网站改版导致规则失效，直接在源管理器里停用、修改或替换即可，不会影响其他正常来源。
-
----
-
-## 用 AI 写源：影视、小说与漫画一网打尽
-
-以前写一个源规则，需要自己懂代码、抓包、研究网页结构。现在，AIBOX 配合公开项目 `yunwuee/aibox-drpy-source`，把写源语法、排错经验和配套命令行工具打包成了一个 **AI Skill**。只要把它装进 Codex 或其他支持 `SKILL.md` 的 AI 工具里，AI 就能根据真实网页数据帮你写源、修源并自动验收。
-
-**完整工作流如下：**
-
-```text
-提供目标网站或 API
-    ↓
-AI 抓取真实页面/接口并判断网站类型
-    ↓
-生成单文件 DS 源（var rule = { ... }）
-    ↓
-自动完成 L1 / L2 / L3 三级测试验收
-    ↓
-导入 AIBOX 并选好分类（影视/小说/漫画）
-    ↓
-直接在手机或电脑上播放、阅读
-```
-
-> **边界提示**：AIBOX 和写源 Skill 都不提供现成的第三方站点源。你需要提供自己有权访问和测试的目标网址；Skill 负责帮你写代码、修规则，AIBOX 负责在本地运行。
-
-### 一套流程搞定四类内容
-
-| 内容类型 | 对应 DS 类型 | AI 写源的最终目标 |
-| :--- | :--- | :--- |
-| **影视 / 番剧 / 电影 / 剧集** | `video` | 跑通首页、分类、搜索、详情、线路、选集，并拿到真实可播地址。 |
-| **小说** | `novel` | 跑通书籍详情、目录以及首末章正文，返回可阅读的 `novel://` 结果。 |
-| **漫画** | `comic` | 跑通漫画详情、章节和真实图片，按需处理 `pics://`、防盗链、代理、WebP 或图片切片。 |
-| **磁力 / BT** | `bt` | 提取完整的 `magnet` 链接或公开 `torrent`，交给 AIBOX 本地 BT 引擎处理。 |
-
-这套 Skill 不是靠“猜”来瞎写代码的：它会根据抓到的真实数据，自动选择模板继承、HTML、API 混合、JSON 或 SPA 等方案，也能处理动态域名、Cookie、请求头、签名解密、简单验证码/OCR 以及海阔规则迁移。如果遇到登录墙、Cloudflare 强盾、滑块、DRM 或缺少凭据，它会如实保留现场证据并停止胡乱猜测。
-
-### 安装写源 Skill
-
-1. 前往 [aibox-drpy-source 最新 Release](https://github.com/yunwuee/aibox-drpy-source/releases/latest) 页面下载 `aibox-drpy-source-skill.zip`。
-2. 解压后，把里面的 `aibox-drpy-source` 文件夹放进 Codex 的 Skills 目录。
-3. 在该目录运行 `npm ci` 安装依赖，然后重启 Codex 或刷新 Skills 列表。
-4. 运行内置 CLI 的 `help` 和 `doctor` 命令，确认环境正常。
-
-Windows 下安装与自检示例（PowerShell）：
-
-```powershell
-Copy-Item .\aibox-drpy-source "$env:USERPROFILE\.codex\skills\aibox-drpy-source" -Recurse -Force
-npm ci --prefix "$env:USERPROFILE\.codex\skills\aibox-drpy-source"
-node "$env:USERPROFILE\.codex\skills\aibox-drpy-source\scripts\aibox-skill-cli.mjs" help
-node "$env:USERPROFILE\.codex\skills\aibox-drpy-source\scripts\aibox-skill-cli.mjs" doctor
-```
-
-macOS、Linux、通过 Git 安装以及更新/卸载步骤见 [完整安装说明](https://github.com/yunwuee/aibox-drpy-source#安装)。
-
-### 直接让 AI 帮你写一个源
-
-装好后，直接在对话里加上 `$aibox-drpy-source` 即可，例如：
-
-```text
-使用 $aibox-drpy-source，为 https://example.com 编写一个影视/番剧 DS 源。
-先获取真实页面和接口证据，再判断站型并生成规则。
-使用真实 ID 跑通首页、分类、详情、搜索和播放，完成 L1/L2/L3 验收。
-把最终源码保存到当前工作区 output/source.js，不要上传或分享。
-```
-
-- **写小说/漫画源**：把上面提示词里的类型换成 `novel` 或 `comic`，AI 就会自动切换去验证小说正文或漫画图片。
-- **修失效的旧源**：把旧源文件路径、AIBOX 报错日志和失败环节发给 AI，它会尽量保留原本能用的部分，只修坏掉的地方。
-
-### 为什么要做 L1 / L2 / L3 三级验收？
-
-写完代码不报错，不代表真的能看片。三级验收就是为了把“纸上谈兵”的坏源挡在外面：
-
-| 级别 | 查什么 | 能证明什么 |
-| :--- | :--- | :--- |
-| **L1（静态检查）** | JS 语法、AST 结构、模板、字段和协议规范 | 文件格式没写错，有资格进入下一步实测。 |
-| **L2（单点实测）** | 单独请求首页、分类、详情、搜索、播放/正文 | 目标网站现在确实能吐出有效数据。 |
-| **L3（全链路跑通）** | 用真实分类 ID → 作品 ID → 章节/播放 ID 串起来跑一遍 | 各个环节能真正接得上，不是各自孤立通过。 |
-
-> 最终验证标准：影视必须拿到真实播放结果，小说要验首末章正文，漫画要验首末章首尾图片和文件头。验收通过后，仍建议把 `.js` 文件导入 AIBOX 真机测一遍。
-
-*注：Skill CLI 还提供 `triage`、`compose`、`lint`、`check`、`heal`、`save`、`share`、`hiker-import`、`debug-selector` 等工具命令。其中 `heal --apply` 会直接改文件，`share` 会上传源码，AI 只有在你明确同意后才应执行。详细用法见 `aibox-drpy-source` 仓库说明。*
-
----
-
-## 播放器
-
-AIBOX 集成了与 `Predidit/Kazumi` 同源的本地 `media_kit` 播放引擎，并结合了自研的缓冲、弹幕、字幕、下载和会话管理机制。
-
-### 核心播放能力
-
-- **格式广泛**：支持 HLS / m3u8、MP4、常见直链视频，以及本地视频文件。
-- **防盗链兼容**：支持按规则自动带上 Referer、User-Agent、Cookie 等请求头。
-- **看片体验**：多线路/多集切换、自动下一集、倍速、全屏、画中画（需系统支持）、自动记忆播放进度。
-- **画面与声音**：支持切换音轨与字幕轨、自定义弹幕区域/透明度/屏蔽词；在设备性能允许时支持 Anime4K 超分着色器。
-- **弱网优化**：支持弱网缓冲、回拖缓存以及点播 HLS 智能预加载。
-
-### 硬件解码与渲染器
-
-你可以根据设备情况在设置里切换硬件解码器（Android 还支持切换视频渲染器）：
-
-| 平台 | 可选硬件解码器 / 渲染器 |
-| :--- | :--- |
-| **Android** | **解码器**：`auto-safe`、`auto`、`auto-copy`、`mediacodec`、`mediacodec-copy`、`vulkan`、`vulkan-copy`<br>**渲染器**：`gpu`、`gpu-next`、`mediacodec_embed` |
-| **Windows** | `auto-safe`、`d3d11va`、`d3d11va-copy`、`nvdec`、`nvdec-copy`、`vulkan`、`vulkan-copy`、`dxva2`、`dxva2-copy` |
-| **iOS** | `auto-safe`、`videotoolbox`、`videotoolbox-copy` |
-
-- **解码回退**：不同手机/电脑的显卡和驱动差异很大。如果遇到“有声音没画面”或硬解失败，AIBOX 会自动在当前视频里切回软件解码救场，**不会永久改掉你的设置**，也不会把设备解码问题误报成“片源失效”。
-- **操作更流畅**：普通暂停、拖动进度条或切换全屏时不会重建播放器，切集、切源、退出或媒体加载失败时，会清理相应的播放会话。
-
----
-
-## 弹幕系统
-
-AIBOX 内置了 DanDanPlay（弹弹 play）弹幕源，同时也支持接入多个你自己部署或配置的 `danmu_api` 兼容服务。
-
-- **自由管理**：支持添加、编辑、测试、启停、排序和删除多个弹幕来源。
-- **并发搜索、互不拖累**：所有启用的弹幕源会同时搜索，结果分组陆续显示。每个源的状态（加载中、成功、空结果、超时、限流、报错等）独立展示；某一个源挂了不会影响其他源，点一下就能单独重试。
-- **拒绝重复刷屏**：选中某个来源的作品和集数后，只加载该来源的弹幕，不会把多个源强行混在一起导致弹幕重复或时间轴错乱。
-- **智能记忆**：匹配结果会按来源缓存；如果远端 ID 失效，会自动重新尝试匹配。
-- **快捷控制**：播放器里可以直接开关弹幕，长按可重新手动匹配；设置页负责总开关和来源管理。
-
-*即使没有 DanDanPlay 官方密钥，你添加的自定义弹幕源也能正常使用。自定义地址、Token 和请求头在设备中管理。分享日志前，请检查并移除敏感信息。*
-
----
-
-## 字幕与本地 OCR
-
-AIBOX 正在逐步完善本地字幕和实时识别能力（具体可用功能以你当前安装的版本和平台为准）：
-
-- **多格式支持**：支持处理视频内嵌字幕、外挂字幕链接、纯文本字幕及来源传入的字幕。
-- **灵活显示**：支持“仅原文”“双语（默认原文在上、译文在下）”和“仅译文”模式。
-- **翻译与简繁转换**：现有字幕支持繁转简；英、日、韩等离线神经翻译模型可在设置中按需下载管理。
-- **本地画面 OCR（识别硬字幕）**：支持自动识别底部字幕区，也可以手动框选画面中的字幕区域；内置连续帧去重机制，避免同一句话反复闪屏刷新。
-- **不挡画面、不卡视频**：字幕层位于视频和弹幕之上、手势层之下，长按可解锁自由拖动位置（且不会被手机状态栏遮挡）。OCR 和翻译在后台处理；模型缺失、内存不足或识别失败时，会保留原字幕或关闭本次转换。
-
----
-
-## 内置浏览器与视频嗅探
-
-AIBOX 内置了基于 `flutter_inappwebview` 的网页浏览器，特别适合用来直接逛资源站，或者抓取那些必须在网页里才能播的视频：
-
-1. 从**工具箱**打开浏览器，或在某个源的菜单里点击**“网站首页”**。
-2. 等待网页加载完成，如果需要，手动点一下网页里的播放按钮。
-3. 一旦网页开始加载视频，底部/顶部工具栏的**视频角标**就会跳出嗅探到的资源数量。
-4. 点开角标，挑选你需要的视频链接。
-5. 点**“播放”**直接用 AIBOX 播放器打开；点**“下载”**自动用当前网页标题创建离线任务。
-
-*说明：浏览器会监听常见的媒体流和 XHR/fetch 请求，但遇到 DRM 版权加密、WebRTC 或强加密的网页私有播放器时可能无法嗅探。如果列表为空，可以试着刷新网页或重新点一次播放。*
-
----
-
-## 下载与离线内容
-
-- **任务类型全**：支持普通直链（HTTP/Range 分段）、HLS/m3u8 分片下载、影视视频、小说章节、漫画图集，以及本地 BT/磁力下载入口（视设备和构建支持情况而定）。
-- **管理省心**：支持暂停、继续、断点续传、重试、取消和查看详情；下完后直接本地播放或阅读。部分非加密 HLS 视频支持合并成单个可播放文件并分享。
-- **速度说明**：并发数不是越高越快，实际下载速度取决于网站限速、你的网络、硬盘读写和手机发热情况。DRM 或特殊加密资源可能无法下载或导出。
-- **防误删保护**：下载好的视频、小说和漫画属于用户数据，常规缓存清理会保留这些内容。 想要删除下载文件，必须去“下载管理”里手动确认。
-
----
-
-## drpy 源管理
-
-AIBOX 内置了本地 `drpy-node` 引擎来跑你导入的规则。目前最常用、最核心的格式是 **JS（drpy JavaScript 规则）**。*(提示：一个规则能否在所有平台运行，取决于规则本身写法和当前内置引擎的支持情况。)*
-
-### 你可以在“源管理器”里做什么？
-
-- **多种导入方式**：支持导入本地 `.js` 文件，或直接从云剪贴板、分享文本导入；如果规则依赖 `_lib*.js` 等辅助文件也能一并处理。
-- **智能分类**：自动识别源名称、引擎类型和所属分类（影视/小说/漫画）；拿不准时会弹窗让你手动选，绝不会胡乱塞错地方。
-- **全面维护**：支持启停、排序、分组、重命名、删除、导出分享，以及一键直达网站首页。
-- **在线写源与调试**：内置源码编辑器、在线写源 IDE、规则预览和选择器测试工具；也支持直接导入上面用 AI Skill 写好并测通的单文件 DS 源。
-
-### 最简 drpy JS 规则长什么样？
-
-```javascript
-var rule = {
-  title: '示例来源',
-  host: 'https://example.invalid',
-  url: '/search/**',
-  searchUrl: '/search/**',
-  searchable: 1,
-  quickSearch: 0,
-  filterable: 0,
-  class_name: '分类1&分类2',
-  class_url: '1&2',
-  detailUrl: '/detail/fyid',
-  play_parse: true,
-};
-```
-
-*以上仅为结构演示，并非真实可用站点。请只导入你有权访问的来源，并遵守目标网站的服务条款。*
-
-### 规则失效了怎么排查？
-
-1. 先在源管理器里核对分类（影视/小说/漫画）和引擎类型有没有选错。
-2. 用**“规则预览/测试”**跑一遍，看看到底是搜索、详情、选集还是播放解析哪一步卡住了。
-3. 检查原网站是不是改版了、需要登录、需要特定请求头，或者访问太频繁被限流了。
-4. 把坏掉的源先停用，只开稳定的源，体验会好很多。
-5. **安全提醒**：分享规则给别人前，千万别把自己的 Cookie、Token、账号密码或后台密钥留在代码里。
-
----
-
-## 插件系统
-
-为了让应用更安全、更轻量，AIBOX 采用 **`native-js` 插件机制**（通过配置清单 `manifest` 和声明式 UI 来接入功能），不允许插件随意塞入未经审核的原生动态库。
-
-### 插件能扩展什么？
-
-只要获得你的授权，插件可以往 AIBOX 里添加：
-
-- 首页卡片、独立整页、导航栏入口或工具箱小工具。
-- 源管理器扩展入口、多层级页面。
-- 自定义搜索、选片、网页嗅探、下载任务和详情页等工作流。
-- 插件独立的本地存储（KV Storage），以及受域名白名单限制的网络请求。
-
-### 当前宿主契约版本
-
-以下为已发布 v0.1.58 的插件契约示例。开发时请核对所安装版本的 SDK 文档。
-
-```yaml
-contractVersion: 5
-manifestVersion: 2
-apiVersion: 2
-runtime: native-js
-uiSchemaVersion: 1
-pluginHostVersion: 0.2.2
-```
-
-*常用声明式 UI 组件包括：`screen`、`scroll`、`section`、`row`、`column`、`text`、`icon`、`image`、`badge`、`card`、`contentCollection`、`contentCard`、`listTile`、`button`、`iconButton`、`chipGroup`、`segmented`、`textField`、`switch`、`progress`、`loadingState`、`emptyState`、`errorState`。*
-
-### 最简 `manifest.json` 示例
-
-```json
-{
-  "manifestVersion": 2,
-  "apiVersion": 2,
-  "runtime": "native-js",
-  "id": "example.tool",
-  "name": "示例工具",
-  "version": "1.0.0",
-  "type": "page",
-  "entry": "main.js",
-  "placements": ["toolbox"],
-  "permissions": {
-    "required": ["network", "storage"],
-    "optional": ["download"]
-  },
-  "allowedHosts": ["example.com"],
-  "surfaces": [
-    {
-      "id": "main",
-      "kind": "page",
-      "title": "示例工具",
-      "placements": ["toolbox"]
-    }
-  ]
-}
-```
-
-*此示例仅用于展示字段结构，实际开发请使用内置插件模板或以对应版本的 SDK 文档为准。*
-
-### 权限与安全隔离
-
-AIBOX 会把每个插件的目录和存储隔离开来，并严格检查 ID、路径、版本和权限。涉及网络、下载、历史、收藏、文件选择或 BT 等敏感权限时，高风险权限建议声明为 `optional`（需用户手动开启），并配合 `allowedHosts` 锁死允许访问的域名。分享插件前，同样记得清理掉个人账号、Cookie 和私有路径。
-
----
-
-## 数据、缓存与备份
-
-AIBOX 把你的重要数据和临时垃圾分得很清楚，Windows 版还支持把整个数据目录一键搬到其他盘：
-
-- **用户数据（不会误删）**：书架、收藏、观看/阅读历史、已完成下载。
-- **可清理缓存**：图片缓存、视频缓冲、翻译缓存和临时文件，空间不够时可在设置里放心清理。如果正在播放或使用模型，清理前会自动安全停止对应任务。
-- **配置备份**：规则和插件配置建议大改前先导出备份。
-- **WebDAV 云同步**：支持把设置、源配置、收藏、历史等结构化数据备份到 WebDAV（是否包含大体积下载文件以备份页选项为准）。*注：从备份恢复后，软件不会自动帮你重新下载缺失的大模型、规则依赖或离线视频。*
-
----
-
-## 快速上手
-
-### 1. 第一次打开
-
-1. 安装并启动 AIBOX。
-2. 去**“设置”**里看一眼数据目录、下载位置和缓存情况。
-3. 打开**“源管理器”**，导入你自己的规则文件或分享口令。
-4. 导入时选好**“影视”“小说”或“漫画”**分组。
-5. 回到首页，选中刚导入的源，开始搜索！
-
-### 2. 追剧看电影
-
-1. 在“影视”首页选好来源。
-2. 搜索片名点进详情页。
-3. 选好线路和集数，等待播放器加载。
-4. 播放时可随时调倍速、字幕、弹幕、解码器和画面比例；进度会自动保存，下次在“仓库”里接着看。
-
-### 3. 看小说 / 看漫画
-
-1. 在“小说”或“漫画”首页选好来源，搜索并打开详情。
-2. 点开章节进入阅读器，按习惯调好字体、背景主题、翻页方式或漫画缩放模式。
-3. 喜欢的作品加进书架；出门前想离线看，在详情页或批量下载面板加入下载即可。
-
-### 4. 用内置浏览器嗅探视频
-
-1. 从“工具箱”或源菜单打开**“网站首页”**。
-2. 在网页里找到想看的视频并点播放。
-3. 点一下亮起来的**视频数量角标**，选“播放”或“下载”即可。
-
----
-
-## 常见问题
-
-**Q：为什么什么都搜不到？**
-先确认源管理器里有没有开启这个源，然后用“测试搜索”看看接口是否正常。搜不到通常是因为原网站改版、网络不通、需要登录或被限流了，换个源或者等一会儿再试往往更管用。
-
-**Q：为什么搜完之后，有的来源显示红色报错？**
-这是正常现象。AIBOX 会把每个源的状态（空结果、超时、限流、报错）单独展示出来。**一个源挂了不会连累其他源**，你可以直接看成功的结果，或者只点重试那个失败的源。
-
-**Q：为什么看视频只有声音没有画面？**
-去播放器设置里，先把解码器改回平台默认的 `auto-safe` 和自动渲染器。如果还是黑屏，可以临时关掉硬件解码，或者在安卓上试试切换 `gpu` / `gpu-next` 渲染器。通常应用会在当前视频里自动切软解救场。
-
-**Q：为什么内置浏览器嗅探不到视频？**
-有些网站用了 DRM 版权加密、WebRTC、动态签名或特殊网页流，浏览器无法提取直链。可以先刷新网页重新点播放试试；如果依然嗅探不到，说明该视频受保护，AIBOX 不会强行破解。
-
-**Q：点“清理缓存”会把下好的电影、小说或书架清空吗？**
-**不会！** 清理缓存只清图片缓存、播放缓冲和临时文件，你的书架、收藏、进度和已下载内容都很安全。想删下载文件需要去“下载管理”里专门操作。
-
-**Q：iOS 为什么不能直接点开安装？**
-这里发布的是未签名的 `.ipa` 文件。苹果系统限制必须经过有效签名才能安装，你需要用自己的开发者证书或常用侧载工具自行签名安装。
-
-**Q：装了插件但在软件里看不到怎么办？**
-请检查插件的 `manifestVersion`、`apiVersion`、`runtime`、入口文件和必填权限是否匹配当前 AIBOX 版本。如果插件 ID 不合规、路径越界、域名没加白名单或权限被你拒绝，宿主也会自动拦截它。
+</details>
 
 ---
 
 ## 使用边界与责任说明
 
-AIBOX 是一款通用的本地聚合工具。本应用本身**不托管、不上传、不维护**任何第三方网站的影视、小说、漫画、字幕、弹幕或规则内容；你通过规则、网页、插件访问的所有内容均由对应第三方提供。
+AIBOX 仅作为本地内容聚合、规则调试与播放阅读辅助工具，**不托管、不上传、不维护**任何第三方网站的影视、小说、漫画、音乐、字幕或弹幕内容；你通过规则、网页或插件访问的所有内容均由对应第三方提供。
 
-- 请只访问、保存、转换和分享你有权使用的内容，严格遵守当地法律法规、版权规定、目标网站服务条款及网络安全规范。
-- 不要导入来源不明的脚本；不要在公开分享的规则或插件中夹带账号密码、Cookie、Token、私有接口或密钥。
-- 请自行判断第三方内容的真实性、合法性、可用性与安全性。
-- 如发现某个规则、插件或发布内容侵犯了你的合法权益，请通过仓库 Issues 或 Release 页面提供清晰的对象、权属证明和联系方式（**切勿在公开 Issue 中粘贴密码、完整 Cookie 等个人敏感信息**）。
-
----
-
-## 发布说明
-
-本仓库用于发布可安装的正式构建包，具体版本更新、各平台文件和校验信息以 [Releases](https://github.com/yunwuee/AIBOX-public/releases) 页面为准。开发者和规则作者请结合对应版本的插件契约和引擎能力进行兼容测试。
-
-欢迎在 [Issues](https://github.com/yunwuee/AIBOX-public/issues) 反馈安装、播放、源管理、插件或系统兼容问题。**提交日志前，请务必删掉完整的视频 URL、Cookie、Token、账号信息和你的私有源内容！**
+- 请仅访问、保存与使用你有权访问的内容，严格遵守当地法律法规、版权规定与目标网站服务条款。
+- 不要导入来源不明的脚本或未审查权限的插件，分享配置与规则前务必清除个人隐私凭据。
+- 如发现相关内容侵犯合法权益，请通过 [GitHub Issues](https://github.com/yunwuee/AIBOX-public/issues) 提供清晰对象与权属说明（切勿在公开回复中泄露个人敏感信息）。
 
 ---
 
 ## Star 历史
 
-感谢每一位关注和支持 AIBOX 的朋友！
+感谢每一位支持与使用 AIBOX 的朋友！
 
 <a href="https://www.star-history.com/?repos=yunwuee%2FAIBOX-public&amp;type=date">
   <picture>

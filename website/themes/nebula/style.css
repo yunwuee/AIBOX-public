@@ -1,0 +1,249 @@
+/* Theme 3: 流体星云 (Nebula) · WebGL FBM fluid nebula, draggable 3D tilted orbit, 3D coverflow showcase */
+
+.t-nebula {
+  --bg: #07081a;
+  --bg-alt: #0d0f28;
+  --surface: rgba(18, 20, 48, 0.72);
+  --surface-soft: rgba(24, 27, 62, 0.6);
+  --surface-elevated: rgba(11, 13, 34, 0.84);
+  --ink: #f1f2ff;
+  --ink-2: #c6c9ec;
+  --muted: #8b91c4;
+  --line: rgba(180, 188, 255, 0.14);
+  --line-strong: rgba(180, 188, 255, 0.28);
+  --accent: #8e85ff;
+  --accent-deep: #b8b2ff;
+  --accent-soft: rgba(142, 133, 255, 0.16);
+  --accent-warm: #ffb347;
+  --cta-bg: #f3f4ff;
+  --cta-ink: #07081a;
+  --anchor-bg: rgba(16, 19, 44, 0.88);
+  --anchor-ink: #f5f6ff;
+  --anchor-muted: rgba(235, 238, 255, 0.74);
+  --glow-a: rgba(142, 133, 255, 0.25);
+  --glow-b: rgba(255, 179, 71, 0.2);
+  position: relative;
+  background: #07081a;
+  color: var(--ink);
+}
+
+.nb-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.t-nebula > header,
+.t-nebula > main,
+.t-nebula > footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating glass pill nav */
+.nb-nav {
+  position: sticky;
+  top: 14px;
+  z-index: 400;
+  width: min(1160px, calc(100% - 32px));
+  height: 60px;
+  margin: 14px auto 0;
+  padding: 0 14px 0 20px;
+  border-radius: 999px;
+  background: rgba(14, 16, 40, 0.7);
+  border: 1px solid rgba(190, 198, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.nb-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  filter: drop-shadow(0 0 12px rgba(142, 133, 255, 0.55));
+}
+
+.nb-nav-links { display: flex; align-items: center; gap: 18px; }
+.nb-nav-links a { font-size: 13.5px; color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.nb-nav-links a:hover { color: #ffffff; }
+
+.nb-hero {
+  width: min(1220px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 46px 0 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: 36px;
+  min-height: min(640px, calc(100dvh - 110px));
+}
+
+.nb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.nb-badge i { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+
+.nb-hero h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 38px rgba(142, 133, 255, 0.38);
+}
+
+.nb-lead {
+  margin: 18px 0 0;
+  font-size: 16.5px;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.nb-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.nb-hero > div { min-width: 0; }
+.nb-meta { margin: 14px 0 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* 3D draggable solar orbit stage */
+.nb-orbit-stage {
+  position: relative;
+  height: 440px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.nb-orbit-stage:active { cursor: grabbing; }
+
+.nb-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nb-orbit-ring-back { fill: none; stroke: rgba(190, 198, 255, 0.14); stroke-width: 1; stroke-dasharray: 4 6; }
+.nb-orbit-ring-front { fill: none; stroke: rgba(56, 189, 248, 0.32); stroke-width: 1.25; }
+
+.nb-orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 126px;
+  height: 126px;
+  transform: translate(-50%, -50%);
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.nb-orbit-core::before {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(142, 133, 255, 0.35), rgba(255, 179, 71, 0.16) 46%, transparent 72%);
+}
+
+.nb-orbit-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 30px rgba(142, 133, 255, 0.52));
+}
+
+.nb-planet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: rgba(16, 19, 44, 0.78);
+  border: 1px solid rgba(200, 208, 255, 0.24);
+  backdrop-filter: blur(14px);
+  color: #f4f6ff;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nb-planet:hover { border-color: #38bdf8; }
+
+.nb-planet-ic {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(142, 133, 255, 0.2);
+  color: #b8b2ff;
+}
+
+.nb-planet-meta b { display: block; font-size: 13px; line-height: 1.25; }
+.nb-planet-meta small { display: block; font-size: 11px; color: var(--muted); }
+
+.nb-orbit-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.t-nebula .ab-sc-main,
+.t-nebula .ab-ai-panel,
+.t-nebula .ab-bento-card,
+.t-nebula .ab-pkg-card,
+.t-nebula .ab-verify-card,
+.t-nebula .ab-release-row,
+.t-nebula .ab-eco-card,
+.t-nebula .ab-steps li,
+.t-nebula .ab-flow {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@media (max-width: 1024px) {
+  .nb-hero { grid-template-columns: 1fr; min-height: auto; }
+  .nb-orbit-stage { height: 360px; }
+}
+
+@media (max-width: 768px) {
+  .nb-nav-links { display: none; }
+  .nb-hero { width: calc(100% - 32px); padding: 26px 0; }
+  .nb-orbit-stage { height: 300px; }
+  .nb-planet { padding: 6px 10px; }
+  .nb-planet-meta small { display: none; }
+}

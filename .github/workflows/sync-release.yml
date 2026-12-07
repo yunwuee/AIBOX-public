@@ -1,0 +1,40 @@
+name: Sync Release Metadata to Website
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync latest release data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AIBOX_PUBLIC_REPO: ${{ github.repository }}
+        run: python .github/scripts/sync_release.py
+      - name: Commit updated manifest if changed
+        run: |
+          if [ -n "$(git status --porcelain website/data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add website/data
+            git commit -m "chore(website): sync latest release metadata"
+            git push
+          else
+            echo "No changes to website/data"
+          fi

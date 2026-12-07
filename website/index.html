@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="studio" data-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="AIBOX 是覆盖 Android、Windows、Linux 与 iOS 的本地内容聚合客户端。集影视追番、小说阅读、漫画阅读、黑胶音乐、离线下载、AI 写源与原生插件系统于一体。">
+  <meta property="og:title" content="AIBOX · 四端影视、小说、漫画与音乐聚合客户端">
+  <meta property="og:description" content="一个盒子，装下全端影音书漫。支持多套可切换交互主题，获取四端官方安装包并体验交互界面与 AI 写源。">
+  <meta property="og:image" content="./assets/social-preview.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>AIBOX | 四端本地内容聚合客户端</title>
+  <link rel="icon" href="./assets/aibox-logo.png?v=0.1.60" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/aibox-logo.png?v=0.1.60">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./modules/shared.css">
+  <link rel="stylesheet" href="./modules/showcase.css">
+  <link rel="stylesheet" href="./modules/ai-workbench.css">
+  <script>
+    (function () {
+      var themes = {
+        studio: { bg: "#f4f6f9", scheme: "light" },
+        holo: { bg: "#030b10", scheme: "dark" },
+        nebula: { bg: "#07081a", scheme: "dark" },
+        quantum: { bg: "#02030a", scheme: "dark" },
+        terminal: { bg: "#040a06", scheme: "dark" },
+        cinema: { bg: "#0d0b09", scheme: "dark" }
+      };
+      var id = new URLSearchParams(location.search).get("theme");
+      try {
+        id = themes[id] ? id : localStorage.getItem("aibox.theme");
+      } catch (_) {}
+      var active = themes[id] ? id : "studio";
+      var root = document.documentElement;
+      root.dataset.theme = active;
+      root.dataset.scheme = themes[active].scheme;
+      root.style.background = themes[active].bg;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", themes[active].bg);
+    })();
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="core-skip" href="#app">跳到正文</a>
+  <div id="app" aria-busy="true">
+    <div class="core-boot" aria-hidden="true">
+      <img src="./assets/aibox-logo.png?v=0.1.60" alt="" width="64" height="64">
+    </div>
+  </div>
+  <noscript>
+    <div class="core-noscript">
+      <h1>AIBOX</h1>
+      <p>影视、小说、漫画与音乐聚合客户端（Android / Windows / Linux / iOS）。此页面需要启用 JavaScript 以加载实时版本清单与多主题交互体验。</p>
+      <p>安装包可在 <a href="https://github.com/yunwuee/AIBOX-public/releases/latest">GitHub Releases 最新版本页面</a> 直接获取。</p>
+    </div>
+  </noscript>
+</body>
+</html>

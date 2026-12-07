@@ -1,0 +1,269 @@
+/* Theme 4: 量子粒子 (Quantum) · 9000 WebGL morphing particles + 4-act scroll narrative + 3D coverflow */
+
+.t-quantum {
+  --bg: #02030a;
+  --bg-alt: #06091a;
+  --surface: rgba(10, 14, 34, 0.72);
+  --surface-soft: rgba(14, 20, 46, 0.62);
+  --surface-elevated: rgba(6, 9, 24, 0.85);
+  --ink: #eef4ff;
+  --ink-2: #bac8eb;
+  --muted: #7a8bb8;
+  --line: rgba(130, 180, 255, 0.16);
+  --line-strong: rgba(130, 180, 255, 0.32);
+  --accent: #38bdf8;
+  --accent-deep: #8be0ff;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-warm: #a78bfa;
+  --cta-bg: linear-gradient(135deg, #38bdf8, #a78bfa);
+  --cta-ink: #040814;
+  --anchor-bg: rgba(10, 16, 40, 0.88);
+  --anchor-ink: #eef4ff;
+  --anchor-muted: rgba(215, 228, 255, 0.74);
+  --glow-a: rgba(56, 189, 248, 0.22);
+  --glow-b: rgba(167, 139, 250, 0.2);
+  position: relative;
+  background: #02030a;
+  color: var(--ink);
+}
+
+.qt-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.t-quantum > header,
+.t-quantum > main,
+.t-quantum > footer,
+.qt-hud {
+  position: relative;
+  z-index: 2;
+}
+
+.qt-nav {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  height: 68px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(2, 3, 10, 0.68);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(130, 180, 255, 0.14);
+}
+
+.qt-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; }
+.qt-brand img { width: 28px; height: 28px; border-radius: 8px; }
+.qt-nav-ver { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+
+/* Left vertical act capsule rail */
+.t-quantum .qt-rail {
+  position: fixed;
+  left: 18px;
+  top: max(220px, 50dvh);
+  transform: translateY(-50%);
+  z-index: 280;
+  display: grid;
+  gap: 8px;
+  padding: 8px 6px;
+  border-radius: 999px;
+  background: rgba(4, 8, 22, 0.78);
+  border: 1px solid rgba(130, 180, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.qt-rail-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(130, 180, 255, 0.22);
+  background: rgba(8, 14, 34, 0.76);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qt-rail-dot::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(6, 10, 28, 0.94);
+  border: 1px solid rgba(130, 180, 255, 0.3);
+  color: #eef4ff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.qt-rail-dot:hover::after,
+.qt-rail-dot:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.qt-rail-dot.is-on {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.24);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  transform: scale(1.06);
+}
+
+.qt-scene {
+  min-height: 76dvh;
+  display: flex;
+  align-items: center;
+  width: min(1140px, calc(100% - 120px));
+  margin-inline: auto;
+  padding: 48px 0;
+}
+
+.qt-scene-inner { max-width: 560px; }
+
+.qt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #38bdf8;
+}
+
+.qt-pulse { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+
+.qt-h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.6vw, 58px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.qt-h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.18;
+  font-weight: 800;
+}
+
+.qt-lead,
+.qt-body {
+  margin: 18px 0 0;
+  font-size: 16.5px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.qt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.qt-scroll-hint { margin: 22px 0 0; font-size: 13px; color: var(--muted); }
+
+/* Interactive cluster keys in Act 2 */
+.qt-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.qt-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(130, 180, 255, 0.25);
+  background: rgba(10, 14, 34, 0.72);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.qt-key:hover,
+.qt-key.is-hot {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.18);
+  transform: translateY(-2px);
+}
+
+.qt-key i { width: 8px; height: 8px; border-radius: 50%; background: var(--kc, #38bdf8); }
+.qt-key b { font-size: 13.5px; }
+.qt-key small { font-size: 11.5px; color: var(--muted); }
+
+.qt-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 0;
+}
+
+.qt-stats div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(130, 180, 255, 0.18);
+  background: rgba(10, 14, 34, 0.68);
+}
+
+.qt-stats dt { font-size: 12px; color: var(--muted); }
+.qt-stats dd { margin: 4px 0 0; font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #38bdf8; }
+
+.qt-hud {
+  position: fixed;
+  left: 22px;
+  bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.t-quantum .ab-btn-primary {
+  background: var(--cta-bg);
+  color: #030714;
+}
+
+.t-quantum .ab-sc-main,
+.t-quantum .ab-ai-panel,
+.t-quantum .ab-bento-card,
+.t-quantum .ab-pkg-card,
+.t-quantum .ab-verify-card,
+.t-quantum .ab-release-row,
+.t-quantum .ab-eco-card,
+.t-quantum .ab-steps li,
+.t-quantum .ab-flow {
+  backdrop-filter: blur(14px);
+}
+
+@media (max-width: 1280px), (max-height: 580px) {
+  .t-quantum .qt-rail { display: none; }
+}
+
+@media (max-width: 900px) {
+  .qt-scene { width: calc(100% - 32px); min-height: 62dvh; }
+  .qt-hud { display: none; }
+}
+
+@media (max-width: 768px) {
+  .qt-nav { padding: 0 16px; }
+  .qt-stats { grid-template-columns: 1fr; }
+}

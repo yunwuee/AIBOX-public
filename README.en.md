@@ -1,415 +1,97 @@
+<div align="center">
+
+<a href="https://yunwuee.github.io/AIBOX-public/">
+  <img src="assets/banner.png" alt="AIBOX Cross-Platform Local Content Aggregator" width="100%" />
+</a>
+
 # AIBOX
+
+**Watch anime and videos, read novels and manga, and enjoy vinyl-styled music in one local app.**
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
-[![Latest release](https://img.shields.io/github/v/release/yunwuee/AIBOX-public?display_name=tag&sort=semver)](https://github.com/yunwuee/AIBOX-public/releases)
-[![Platforms](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS-2f80ed)](https://github.com/yunwuee/AIBOX-public/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/yunwuee/AIBOX-public?style=flat&color=e3b341)](https://github.com/yunwuee/AIBOX-public/stargazers)
-
-**Watch, read, and listen in one app, on your phone or computer.**
-
-AIBOX is a Flutter-based local content aggregator for Android, Windows, Linux, and iOS. Import the sources you use to watch videos, read novels and manga, play music, and download content for offline use.
-
-- **Watching and reading** with an integrated player, readers, on-screen comments, subtitles, downloads, and webpage media detection.
-- **AI-assisted source development** with the public [aibox-drpy-source Skill](https://github.com/yunwuee/aibox-drpy-source), using evidence from actual webpages and APIs to create, repair, and validate source rules.
-- **Extensibility** through rule editing, debugging tools, plugins, and toolbox pages.
-- **Local data and backups** with device-based storage and WebDAV backup.
-
-> AIBOX provides the tools to run sources you configure. It does not bundle video or book sources or host third-party media. Search results and playback availability depend on your sources and their upstream services.
->
-> This repository distributes installation packages and release notes. The application source code, plugin SDK, and bundled runtime are developed in a private repository.
-
-## Contents
-
-- [Download and install](#download-and-install)
-- [Features](#features)
-- [Videos, novels, and manga](#videos-novels-and-manga)
-- [Develop sources with AI](#develop-sources-with-ai)
-- [Player](#player)
-- [On-screen comments](#on-screen-comments)
-- [Subtitles and local OCR](#subtitles-and-local-ocr)
-- [Built-in browser and media detection](#built-in-browser-and-media-detection)
-- [Downloads and offline content](#downloads-and-offline-content)
-- [drpy source management](#drpy-source-management)
-- [Plugins](#plugins)
-- [Data, cache, and backups](#data-cache-and-backups)
-- [Quick start](#quick-start)
-- [FAQ](#faq)
-- [Responsible use](#responsible-use)
-- [Release information](#release-information)
-- [Star history](#star-history)
-
-## Download and install
-
-Get installation packages from [Releases](https://github.com/yunwuee/AIBOX-public/releases) or the [latest release](https://github.com/yunwuee/AIBOX-public/releases/latest). Check the corresponding release page for changes, build information, and checksums.
-
-| Platform | File | Choose this when |
-| --- | --- | --- |
-| Android | `AIBOX-v<version>-android-arm64-v8a.apk` | You use a modern ARM64 Android phone. |
-| Android | `AIBOX-v<version>-android-armeabi-v7a.apk` | Your device uses 32-bit ARM. |
-| Android | `AIBOX-v<version>-android-x86_64.apk` | Your Android emulator or device uses x86_64. |
-| Android | `AIBOX-v<version>-android-universal.apk` | You need a larger package containing ARM64, ARMv7, and x86_64 builds. |
-| Windows | `AIBOX-v<version>-windows-setup.exe` | You need the Windows installer. |
-| Linux | `AIBOX-v<version>-linux-x64.tar.gz` | You use Linux x64 with an Ubuntu 24.04-compatible environment. |
-| iOS | `AIBOX-v<version>-ios-unsigned.ipa` | You can sign and sideload an IPA. |
-
-**Android.** Install the APK matching your device architecture. If prompted, allow installation from your file manager. Check storage and download locations in Settings after installation. Most physical Android phones should use the ARM64 package.
+[![Official Website](https://img.shields.io/badge/Website-AIBOX_Portal-4a5d7a?style=flat)](https://yunwuee.github.io/AIBOX-public/)
+[![Latest Release](https://img.shields.io/endpoint?url=https://yunwuee.github.io/AIBOX-public/data/badge.json)](https://github.com/yunwuee/AIBOX-public/releases/latest)
+[![Platforms](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS-2f80ed?style=flat)](https://yunwuee.github.io/AIBOX-public/#downloads)
+[![GitHub Stars](https://img.shields.io/github/stars/yunwuee/AIBOX-public?style=flat&color=c9a86a)](https://github.com/yunwuee/AIBOX-public/stargazers)
 
-**Windows.** Run the installer. The application data location can be selected on first launch and migrated later from Settings. Keeping data in a separate location helps accommodate plugins, downloads, and cache on another drive.
+**[Open Official Portal (Platform Picker / SHA-256 Verification / UI Preview) ->](https://yunwuee.github.io/AIBOX-public/)**
 
-**Linux.** Extract the archive and run `bundle/aibox`. The current build uses Ubuntu 24.04 and requires desktop libraries including GTK 3, ALSA, PulseAudio, and libsecret. The player requires glibc 2.38 and a compatible C++ runtime.
+<sup>Explore 6 interactive portal themes: [Studio](https://yunwuee.github.io/AIBOX-public/?theme=studio) · [Holo Radar](https://yunwuee.github.io/AIBOX-public/?theme=holo) · [Nebula 3D](https://yunwuee.github.io/AIBOX-public/?theme=nebula) · [Quantum Particles](https://yunwuee.github.io/AIBOX-public/?theme=quantum) · [Terminal CLI](https://yunwuee.github.io/AIBOX-public/?theme=terminal) · [Cinema Strip](https://yunwuee.github.io/AIBOX-public/?theme=cinema)</sup>
 
-**iOS.** The release provides an unsigned IPA. Prepare an appropriate signing certificate, provisioning profile, or sideloading workflow. Signing and Apple account requirements depend on your installation method.
+</div>
 
-## Features
+> **Notice**
+> - **No built-in media content**: AIBOX is a local content aggregation and debugging tool. It does not bundle media sources or host third-party videos, books, manga, or audio.
+> - **Distribution repository**: This repository hosts official installers, documentation, and the project portal. The main application source code, plugin SDK, and bundled engine are developed in a private repository.
 
-| Module | Capabilities |
-| --- | --- |
-| Videos | Multi-source homepages, categories, filters, search, details, playback routes, episode selection, history, and favorites. |
-| Novels | Source management, search, chapter lists, reader, saved progress, bookshelf, and chapter downloads. |
-| Manga | Source management, search, chapters, reader, saved progress, and batch image downloads. |
-| AI source development | Create, repair, and validate video, novel, manga, and BT rules using actual webpage or API responses. |
-| Player | HLS/m3u8, MP4, supported direct media URLs, request headers, local files, speed controls, fullscreen, picture-in-picture, subtitles, on-screen comments, and decoder fallback. |
-| Rules | Import, group, enable, disable, sort, edit, debug, preview, share, and develop rules in the built-in editor. |
-| Browser | Open source webpages, detect media requests, and send detected links to playback or downloads. |
-| Downloads | HTTP, Range requests, HLS segments, resumable transfers, concurrent tasks, batch chapters/images, and BT entry points. |
-| Plugins | Native JavaScript plugins, declarative pages, toolbox entries, isolated storage, and permission-controlled host APIs. |
-| Data | Bookshelf, favorites, history, downloads, source/plugin settings, cache management, and WebDAV backup. |
+---
 
-## Videos, novels, and manga
+## Highlights
 
-The three content modules maintain their own sources, groups, and ordering.
+- **Four media modes in one box**: Unified experience for **video & anime**, **novels**, **manga**, and **music** with anime airdate schedules, dynamic cover-color theming, 5 music vinyl skins, and customizable home themes.
+- **AI-assisted source authoring**: Pair with [aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) so AI inspects real webpages/APIs, generates or repairs single-file rules, and runs **L1 / L2 / L3** validation checks.
+- **Built-in Source IDE & native plugins**: Includes a syntax-highlighted rule editor, CSS/XPath selector tester, WebView media sniffer, `native-js` declarative plugins, and optional on-demand Python runtime support.
+- **Cross-platform & local-first**: Runs on **Android, Windows, Linux, and iOS**. Bookshelf, history, and completed downloads are separated from clearable caches and support **WebDAV** backup.
 
-- **Videos** provide recommendations, categories, source switching, search, details, routes, episodes, and playback.
-- **Novels** provide source selection, search, details, chapters, reading, bookshelf, and chapter downloads.
-- **Manga** provide source selection, categories, details, chapters, reading, and image downloads.
-- **Library** brings together favorites, watching/reading history, resume actions, and downloaded content.
+---
 
-Enable, disable, group, or sort sources as needed. If an upstream website changes, disable, edit, or replace the affected source in the source manager.
+## Download and Install
 
-## Develop sources with AI
+Visit the **[AIBOX Official Portal](https://yunwuee.github.io/AIBOX-public/#downloads)** to pick the exact installer for your OS with one-click SHA-256 verification, or browse [GitHub Releases](https://github.com/yunwuee/AIBOX-public/releases/latest).
 
-The public [yunwuee/aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) project packages rule syntax, diagnostics, and CLI tools as an AI Skill. Install it in Codex or another agent supporting `SKILL.md` to develop rules from real responses.
+| Platform | Package Name | Recommendation |
+| :--- | :--- | :--- |
+| **Android** | `AIBOX-v<ver>-android-arm64-v8a.apk` | **Recommended** for most modern 64-bit Android phones and tablets. |
+| **Android** | `AIBOX-v<ver>-android-universal.apk` | Larger universal APK combining ARM64, ARMv7, and x86_64 builds. |
+| **Android** | `AIBOX-v<ver>-android-armeabi-v7a.apk` / `x86_64.apk` | For legacy 32-bit ARM devices / desktop Android emulators. |
+| **Windows** | `AIBOX-v<ver>-windows-setup.exe` | Standard Windows installer with selectable and migratable data directory. |
+| **Linux** | `AIBOX-v<ver>-linux-x64.tar.gz` | Built on Ubuntu 24.04 x64; extract and run `bundle/aibox` (requires GTK 3 & glibc 2.38+). |
+| **iOS** | `AIBOX-v<ver>-ios-unsigned.ipa` | Unsigned IPA requiring personal developer signing or sideloading tools. |
 
-```text
-Provide a website or API
-    → Fetch real responses and identify the site structure
-    → Generate a single-file DS rule: var rule = { ... }
-    → Validate L1 / L2 / L3
-    → Import into AIBOX and choose the content category
-    → Verify playback or reading on your device
-```
+> **Tip**: GitHub Release pages collapse assets beyond the first 10 items (due to runtime archives). If `windows-setup.exe` is hidden, click **Show all assets** at the bottom or download directly from the **[AIBOX Official Portal](https://yunwuee.github.io/AIBOX-public/#downloads)**.
 
-Provide a target you are authorized to access and test. The Skill helps create and repair rules, and AIBOX runs them locally.
+---
 
-### Four content types
+## Documentation Index
 
-| Content | DS type | Validation target |
-| --- | --- | --- |
-| Videos, anime, films, series | `video` | Home, categories, search, details, routes, episodes, and real playable URLs. |
-| Novels | `novel` | Details, chapter list, first/last chapter text, and a readable `novel://` result. |
-| Manga | `comic` | Details, chapters, real images, and handling of `pics://`, headers, proxies, WebP, or tiled images as needed. |
-| Magnet / BT | `bt` | Complete magnet links or public torrents that the local BT engine can process. |
+Detailed guides (in Chinese, mirroring full client behavior) are organized inside [`docs/`](docs):
 
-Implementation may use templates, HTML, APIs, JSON, or SPA data. The Skill can assist with dynamic domains, cookies, headers, signatures, decoding, simple CAPTCHA/OCR, and Hiker rule migration when supported. Login barriers, Cloudflare challenges, sliders, DRM, or missing credentials can require user input or prevent completion. Failures should retain their evidence.
+| Guide | Topics Covered | Link |
+| :--- | :--- | :--- |
+| **AI Source Authoring** | Installing `aibox-drpy-source` Skill, L1/L2/L3 validation workflow, rule debugging | [docs/ai-source.md](docs/ai-source.md) |
+| **Player, Danmaku & OCR** | `media_kit` decoder fallback, concurrent danmaku, local subtitle OCR, media sniffing, offline downloads | [docs/player-and-danmaku.md](docs/player-and-danmaku.md) |
+| **Plugins & Python Runtime** | `native-js` plugin contract (Manifest v2 / Contract v5), domain whitelist sandbox, Python runtime | [docs/plugins.md](docs/plugins.md) |
+| **FAQ & Data Management** | Troubleshooting empty search, black screen audio-only playback, cache vs user data, WebDAV sync | [docs/faq.md](docs/faq.md) |
 
-### Install the Skill
+---
 
-1. Download `aibox-drpy-source-skill.zip` from the [latest Skill release](https://github.com/yunwuee/aibox-drpy-source/releases/latest).
-2. Extract `aibox-drpy-source` into your Codex Skills directory.
-3. Run `npm ci` in that directory, then restart Codex or reload Skills.
-4. Run the CLI's `help` and `doctor` commands.
+## Public Ecosystem Repositories
 
-Windows PowerShell example, run from the extracted package directory:
+| Repository | Purpose |
+| :--- | :--- |
+| [yunwuee/aibox-drpy-source](https://github.com/yunwuee/aibox-drpy-source) | AI Skill for generating, healing, and verifying DS source rules against live evidence |
+| [yunwuee/AIBOX-python-runtime](https://github.com/yunwuee/AIBOX-python-runtime) | On-demand Python runtime plugin across Android, Windows, Linux, and iOS |
+| [yunwuee/AIBOX-danmaku-runtime](https://github.com/yunwuee/AIBOX-danmaku-runtime) | Auditable danmaku runtime used by the embedded Node engine |
+| [yunwuee/aibox-rules](https://github.com/yunwuee/aibox-rules) | Online source subscription layout and example repository |
 
-```powershell
-Copy-Item .\aibox-drpy-source "$env:USERPROFILE\.codex\skills\aibox-drpy-source" -Recurse -Force
-npm ci --prefix "$env:USERPROFILE\.codex\skills\aibox-drpy-source"
-node "$env:USERPROFILE\.codex\skills\aibox-drpy-source\scripts\aibox-skill-cli.mjs" help
-node "$env:USERPROFILE\.codex\skills\aibox-drpy-source\scripts\aibox-skill-cli.mjs" doctor
-```
+---
 
-For macOS, Linux, Git installation, updates, and removal, see the [installation guide](https://github.com/yunwuee/aibox-drpy-source#安装).
+## Responsible Use
 
-### Ask AI to create or repair a source
+AIBOX is a general-purpose local aggregation and rule-debugging client. It **does not host, upload, or endorse** third-party media streams, books, manga, subtitles, or rules.
 
-```text
-Use $aibox-drpy-source to create a video/anime DS rule for https://example.com.
-First obtain real webpage and API evidence, then identify the site structure.
-Use real IDs to validate home, categories, details, search, and playback through L1/L2/L3.
-Save the final source to output/source.js in the current workspace.
-Do not upload or share the source.
-```
+- Only access and manage content you are authorized to use in compliance with local laws and service terms.
+- Never paste personal cookies, tokens, passwords, or private source URLs when submitting logs or screenshots to [GitHub Issues](https://github.com/yunwuee/AIBOX-public/issues).
 
-Use `novel` or `comic` for text/image validation. To repair a source, provide the existing rule, relevant logs, and the failing step so the agent can preserve working behavior.
+---
 
-### L1 / L2 / L3 validation
-
-| Level | Checks | Evidence |
-| --- | --- | --- |
-| L1 | JavaScript syntax, AST, templates, fields, and protocol contract. | The file is structurally ready for runtime checks. |
-| L2 | Individual home, category, detail, search, playback, or text requests. | The target currently returns usable data. |
-| L3 | A complete chain using real category, work, chapter, or episode IDs. | Results connect correctly from discovery to playback or reading. |
-
-Videos need a real playback result. Novels need first/last chapter text. Manga need first/last images and valid file headers. After validation, import the rule into AIBOX and test it on a device.
-
-The CLI also includes `triage`, `compose`, `lint`, `check`, `heal`, `save`, `share`, `hiker-import`, and `debug-selector`. `heal --apply` changes files and `share` uploads source code, so agents should obtain explicit authorization for those actions. See the [Skill README](https://github.com/yunwuee/aibox-drpy-source#readme).
-
-## Player
-
-AIBOX integrates the Predidit/Kazumi-related `media_kit` playback stack with its own buffering, comment, subtitle, download, and session handling.
-
-### Playback capabilities
-
-- HLS/m3u8, MP4, common direct video URLs, and supported local media.
-- Source-provided `Referer`, `User-Agent`, and Cookie headers.
-- Route switching, episode selection, next episode, speed control, fullscreen, picture-in-picture where supported, and saved progress.
-- Audio/subtitle track selection and comment region, opacity, and filtering settings.
-- Anime4K shaders when device performance and rendering support allow.
-- Weak-network buffering, backward-seek cache, and compatible on-demand HLS prefetching.
-
-### Hardware decoding and rendering
-
-| Platform | Decoder / renderer choices |
-| --- | --- |
-| Android | Decoders include `auto-safe`, `auto`, `auto-copy`, `mediacodec`, `mediacodec-copy`, `vulkan`, `vulkan-copy`. Renderers include `gpu`, `gpu-next`, `mediacodec_embed`. |
-| Windows | `auto-safe`, `d3d11va`, `d3d11va-copy`, `nvdec`, `nvdec-copy`, `vulkan`, `vulkan-copy`, `dxva2`, `dxva2-copy`. |
-| iOS | `auto-safe`, `videotoolbox`, `videotoolbox-copy`. |
-
-Availability depends on the device, driver, codec, and build. If hardware decoding fails or playback has sound without an image, AIBOX can fall back to software decoding for the current session while preserving your saved preferences.
-
-Pause, seeking, and fullscreen changes reuse the player. Changing episodes or sources, leaving playback, or a failed media load can clear the corresponding session.
-
-## On-screen comments
-
-AIBOX supports DanDanPlay and user-configured `danmu_api`-compatible services.
-
-- Add, edit, test, enable, disable, sort, and remove comment sources.
-- Search enabled sources concurrently with separate loading, success, empty, timeout, rate-limit, and error states.
-- Retry a failed source independently.
-- Select a work and episode from a source to load that source's comments.
-- Cache matches with source identity, and attempt to rematch when remote IDs expire.
-- Toggle comments in the player, long-press to choose a match, and manage the overall configuration in Settings.
-
-Custom enabled sources can work independently of a DanDanPlay application key. Addresses, tokens, and request headers are managed on the device. Review and redact sensitive information before sharing logs.
-
-## Subtitles and local OCR
-
-Available features depend on the installed version and platform.
-
-- Embedded subtitles, external subtitle URLs, subtitle text, and source-provided subtitles.
-- Original, bilingual, or translated display. Bilingual text places the original above the translation.
-- Traditional-to-Simplified Chinese conversion for subtitle text, with offline translation language packs managed in Settings where supported.
-- Local OCR of the automatic bottom subtitle region or a manually selected region.
-- Consecutive-frame deduplication to avoid repeatedly refreshing the same line.
-- A subtitle layer above video/comments and below playback gestures, with long-press positioning.
-
-OCR and translation run in the background. Missing models, memory pressure, or recognition failures can retain the original text or disable the current conversion.
-
-## Built-in browser and media detection
-
-The browser uses `flutter_inappwebview` for source webpages and media requiring webpage context.
-
-1. Open it from Toolbox or the source menu's website homepage entry.
-2. Load the page and start the webpage's player when needed.
-3. The media badge shows the number of detected resources.
-4. Open the badge and select a media URL.
-5. Play it in AIBOX or create a download using the page title.
-
-Detection observes common media and XHR/fetch requests. DRM, WebRTC, dynamic signatures, encrypted streams, and browser-internal playback can limit detection. Reload the page or trigger playback again if the list is empty.
-
-## Downloads and offline content
-
-- HTTP/Range transfers, HLS segments, videos, novel chapters, manga images, and BT/magnet entry points where supported.
-- Pause, resume, retry, cancel, inspect, and open completed content locally.
-- Export/share completed content, including merging certain supported unencrypted HLS downloads.
-- Concurrent and resumable transfers, limited by upstream rate limits, network, storage, temperature, and task type.
-
-Downloaded videos, novels, and manga are user data. Routine cache cleaning preserves them. Delete downloaded files through Download Manager and review its confirmation.
-
-## drpy source management
-
-The local `drpy-node` runtime executes imported rules. JS/drpy JavaScript is the primary format. Compatibility depends on each rule and the installed runtime.
-
-### Source manager
-
-- Import local `.js` files, cloud clipboard entries, or shared rule text.
-- Handle declared `_lib*.js` helper dependencies.
-- Identify names, engine type, and content category, asking for a category when needed.
-- Enable, disable, sort, group, rename, delete, export, and share sources.
-- Open the source website, edit code, preview rules, and test selectors in the built-in IDE.
-
-### Minimal rule structure
-
-```javascript
-var rule = {
-  title: 'Example source',
-  host: 'https://example.invalid',
-  url: '/search/**',
-  searchUrl: '/search/**',
-  searchable: 1,
-  quickSearch: 0,
-  filterable: 0,
-  class_name: 'Category 1&Category 2',
-  class_url: '1&2',
-  detailUrl: '/detail/fyid',
-  play_parse: true,
-};
-```
-
-This illustrates the structure. Use a target you are authorized to access and respect its terms.
-
-### Troubleshooting a rule
-
-1. Check the engine and content category.
-2. Test search, details, episodes, and playback individually.
-3. Check website changes, login requirements, headers, and rate limits.
-4. Disable or repair affected sources.
-5. Remove cookies, tokens, passwords, and keys before sharing code.
-
-## Plugins
-
-AIBOX uses `native-js` plugins with manifests and declarative UI. Host APIs are governed by permissions, domain rules, and file access controls.
-
-### Extension points
-
-Authorized plugins can provide home cards, full pages, navigation/toolbox entries, source-manager extensions, nested routes, search, media selection, detection, downloads, details, isolated KV storage, and network requests.
-
-### Contract example
-
-The following reflects the released v0.1.58 SDK. Use the SDK matching the installed AIBOX version for development.
-
-```yaml
-contractVersion: 5
-manifestVersion: 2
-apiVersion: 2
-runtime: native-js
-uiSchemaVersion: 1
-pluginHostVersion: 0.2.2
-```
-
-Common components include `screen`, `scroll`, `section`, `row`, `column`, `text`, `icon`, `image`, `badge`, `card`, `contentCollection`, `contentCard`, `listTile`, `button`, `iconButton`, `chipGroup`, `segmented`, `textField`, `switch`, `progress`, `loadingState`, `emptyState`, and `errorState`.
-
-### Minimal manifest
-
-```json
-{
-  "manifestVersion": 2,
-  "apiVersion": 2,
-  "runtime": "native-js",
-  "id": "example.tool",
-  "name": "Example tool",
-  "version": "1.0.0",
-  "type": "page",
-  "entry": "main.js",
-  "placements": ["toolbox"],
-  "permissions": {
-    "required": ["network", "storage"],
-    "optional": ["download"]
-  },
-  "allowedHosts": ["example.com"],
-  "surfaces": [
-    {
-      "id": "main",
-      "kind": "page",
-      "title": "Example tool",
-      "placements": ["toolbox"]
-    }
-  ]
-}
-```
-
-Use built-in templates and the versioned SDK to create an installable plugin. The example demonstrates field relationships.
-
-### Permissions and isolation
-
-The host checks IDs, paths, versions, required permissions, and allowed hosts, and isolates each plugin's storage. Request high-risk capabilities as optional permissions where appropriate. Remove private accounts, cookies, tokens, endpoints, and local paths before sharing a plugin.
-
-## Data, cache, and backups
-
-Windows supports migrating the application data directory to another drive.
-
-- **User data** includes favorites, bookshelf, history, reading progress, and completed downloads.
-- **Cache** includes images, playback buffers, translation results, and temporary files.
-- **Configuration backups** help preserve rules and plugin settings before major changes.
-- **WebDAV backup** supports settings, source configuration, favorites, history, and other structured data. The backup screen determines whether larger files are included.
-
-Review cache-cleaning scope before confirming. Active playback, readers, or models may need to stop before their cache can be cleared. Restoring settings can leave models, rule dependencies, and offline files to be downloaded separately.
-
-## Quick start
-
-### First launch
-
-1. Install and open AIBOX.
-2. Check storage and download locations.
-3. Import your own rules through Source Manager.
-4. Select the video, novel, or manga category.
-5. Return to the relevant homepage, choose a source, and search.
-
-### Watch a video
-
-Choose a source, search for a work, open its details, select a route/episode, and adjust playback, subtitles, comments, or display settings. Resume saved progress from Library.
-
-### Read a novel or manga
-
-Choose a source, search for a work, and open a chapter. Adjust fonts, background, page turns, or image display. Add it to the bookshelf and queue downloads for offline reading.
-
-### Detect webpage media
-
-Open the source homepage, start webpage playback, open the media badge, and choose Play or Download.
-
-## FAQ
-
-**Why is search empty?**
-
-Check whether the source is enabled and test its search endpoint. Website changes, network conditions, login state, or rate limits can affect results. Try another source or retry later.
-
-**Why do some sources report errors?**
-
-Each source has its own result state. Other sources can still return results, and a failed source can be retried independently.
-
-**Why is there audio but no picture?**
-
-Try the default `auto-safe` decoder and renderer. Disable hardware decoding temporarily or try Android's `gpu` / `gpu-next` renderer.
-
-**Why is webpage media missing?**
-
-DRM, WebRTC, encrypted streams, signatures, or browser-only decoding can prevent extraction of a usable URL.
-
-**Does cache cleaning delete downloads or the bookshelf?**
-
-Routine cache cleaning preserves user data. Use Download Manager to remove downloaded files and check the confirmation scope.
-
-**Why does iOS need signing?**
-
-The published IPA is unsigned. Install it through a valid signing and provisioning or sideloading workflow.
-
-**Why is a plugin missing?**
-
-Check the manifest/API versions, runtime, entry point, surfaces, required permissions, paths, and allowed domains against the installed host version.
-
-## Responsible use
-
-AIBOX is a local aggregation tool. Media, novels, manga, subtitles, comments, and rules accessed through sources, webpages, and plugins are provided by their respective third parties.
-
-Access, save, convert, and share only content you are authorized to use. Follow applicable laws, copyright requirements, website terms, and network security rules. Assess third-party content and scripts before use, and keep credentials and private endpoints out of shared files.
-
-For a rights-related concern, provide a clear description, proof of rights, and contact details through repository Issues or the relevant release page. Remove passwords and full cookies from any public report.
-
-## Release information
-
-This public repository distributes installation packages. [Releases](https://github.com/yunwuee/AIBOX-public/releases) are the reference for versions, changes, platform files, and available checksums. Rule and plugin authors should test against the matching application version and SDK.
-
-Report installation, playback, source, plugin, and platform issues through [Issues](https://github.com/yunwuee/AIBOX-public/issues). Redact complete media URLs, cookies, tokens, accounts, and private sources before submitting logs.
-
-## Star history
-
-Thank you to everyone following and supporting AIBOX.
+## Star History
 
 <a href="https://www.star-history.com/?repos=yunwuee%2FAIBOX-public&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date&amp;theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date" />
-    <img alt="AIBOX GitHub star history chart" src="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date" width="800" />
+    <img alt="AIBOX GitHub Star History" src="https://api.star-history.com/chart?repos=yunwuee%2FAIBOX-public&amp;type=date" width="800" />
   </picture>
 </a>

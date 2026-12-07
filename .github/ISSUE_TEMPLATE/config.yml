@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: AIBOX 官方网站与下载指南
+    url: https://yunwuee.github.io/AIBOX-public/
+    about: 浏览完整功能介绍、按平台直达官方安装包与 SHA-256 校验。
+  - name: AI 写源 Skill 仓库 (aibox-drpy-source)
+    url: https://github.com/yunwuee/aibox-drpy-source
+    about: 使用 AI Skill 自动写源、修复规则或调试运行测试。
+  - name: 常见问题与排错 (FAQ)
+    url: https://github.com/yunwuee/AIBOX-public/blob/main/docs/faq.md
+    about: 搜索无结果、黑屏有声、缓存与签名安装等常见问答。
