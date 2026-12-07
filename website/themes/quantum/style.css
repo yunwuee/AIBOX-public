@@ -133,12 +133,12 @@
   min-height: 76dvh;
   display: flex;
   align-items: center;
-  width: min(1140px, calc(100% - 120px));
+  width: min(1140px, calc(100% - 156px));
   margin-inline: auto;
   padding: 48px 0;
 }
 
-.qt-scene-inner { max-width: 560px; }
+.qt-scene-inner { max-width: min(500px, 44vw); }
 
 .qt-kicker {
   display: inline-flex;
@@ -254,12 +254,13 @@
   backdrop-filter: blur(14px);
 }
 
-@media (max-width: 1280px), (max-height: 580px) {
+@media (max-width: 1024px), (max-height: 540px) {
   .t-quantum .qt-rail { display: none; }
 }
 
 @media (max-width: 900px) {
   .qt-scene { width: calc(100% - 32px); min-height: 62dvh; }
+  .qt-scene-inner { max-width: none; }
   .qt-hud { display: none; }
 }
 

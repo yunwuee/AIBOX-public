@@ -440,6 +440,9 @@ export default {
       }
       hud.textContent = `粒子 ${COUNT.toLocaleString()} · ${fpsVal} FPS · 幕 ${activeAct + 1}/4`;
 
+      const vw = window.innerWidth;
+      const isNarrow = vw <= 900;
+      const isMedium = vw > 900 && vw <= 1280;
       field?.draw({
         mix,
         time: nowSec,
@@ -447,11 +450,11 @@ export default {
         rotY,
         mx,
         my,
-        scale: mobile ? 0.6 : 0.68,
+        scale: isNarrow ? 0.56 : isMedium ? 0.54 : 0.66,
         sx,
         sy,
         st,
-        ox: mobile ? 0 : 0.62,
+        ox: isNarrow ? 0 : isMedium ? 0.72 : 0.65,
         oy: 0.02,
       });
     }));
